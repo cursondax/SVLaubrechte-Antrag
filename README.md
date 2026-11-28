@@ -40,7 +40,8 @@ Unverändert geblieben: PDF-Code und Anker, `api/send.js`, `padd.js`, Rechtstext
 
 - Single-File-HTML + `vendor/`
 - pdf-lib 1.17.1 (lokal) erzeugt das PDF
-- pdf.js 3.11.174 Legacy (lokal, `vendor/pdfjs/`, Apache-2.0) zeichnet nur die Vorschau, erst in Schritt 5 geladen
+- pdf.js 3.11.174 Legacy (lokal, `vendor/pdfjs/`, Apache-2.0) zeichnet nur die Vorschau; wird ab Schritt 4 im Hintergrund
+  geladen, die Seite wird direkt als Zeichenfläche gezeigt (kein JPEG-Umweg)
 - Vercel-Funktion `api/send.js` mit Resend (`RESEND_API_KEY` in Vercel)
 - Service Worker (network-first HTML, cache-first Assets)
 - Deploy: Vercel (Auto-Deploy bei Push auf `main`)

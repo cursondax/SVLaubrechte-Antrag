@@ -5,5 +5,5 @@
 - Lizenz: Apache-2.0, Mozilla Foundation (siehe `LICENSE`)
 - SHA-256 `pdf.min.js`: `978fd1b2d134a98e…`, `pdf.worker.min.js`: `38cde5311957b86b…`
 
-Wird erst in Schritt 5 nachgeladen und zeichnet das fertige PDF als Bild.
+Wird ab Schritt 4 im Hintergrund nachgeladen und zeichnet in Schritt 5 das fertige PDF als Bild.
 Das PDF selbst erzeugt weiterhin pdf-lib (`vendor/pdf-lib/`), daran ändert pdf.js nichts.

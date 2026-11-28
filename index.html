@@ -285,7 +285,7 @@ input.error + .err-msg{display:flex}
 .pdf-loading.err{color:var(--err)}
 /* Ganze Seite als Bild, Tippen öffnet das Vollbild */
 .pdf-seite{display:block;width:100%;padding:0;margin:0;border:0;border-radius:0;background:#fff;cursor:zoom-in}
-.pdf-seite img{display:block;width:100%;height:auto}
+.pdf-seite canvas{display:block;width:100%;height:auto}
 .pdf-tipp{display:flex;align-items:center;justify-content:center;gap:.35rem;margin:0;padding:8px;font-size:.8125rem;color:var(--ink2);background:var(--surface2);border-top:1px solid var(--line)}
 .pdf-tipp .ico{width:17px;height:17px;color:var(--accent)}
 .pdf-vollbild{position:fixed;inset:0;z-index:9500;display:none;flex-direction:column;background:var(--bg)}
@@ -299,8 +299,8 @@ input.error + .err-msg{display:flex}
 .pv-zoom{min-width:3.4em;text-align:center;font:650 .875rem var(--f-text);font-variant-numeric:tabular-nums;color:var(--ink2)}
 .pv-flaeche{position:relative;flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;background:#56605A;padding:12px;
   padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));touch-action:pan-x pan-y pinch-zoom}
-.pv-flaeche img{display:block;max-width:none;height:auto;margin:0 auto;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.45);cursor:zoom-in}
-.pdf-vollbild.zoomed .pv-flaeche img{cursor:zoom-out}
+.pv-flaeche canvas{display:block;max-width:none;height:auto;margin:0 auto;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.45);cursor:zoom-in}
+.pdf-vollbild.zoomed .pv-flaeche canvas{cursor:zoom-out}
 /* Hilfe, wenn der Versand nicht klappt */
 .versand-hilfe{display:flex;flex-direction:column;gap:10px;margin:12px 0;padding:14px;border-radius:16px;background:var(--surface);border:1px solid var(--line2);box-shadow:var(--sh1)}
 .versand-hilfe b{font:700 1rem var(--f-disp);color:var(--title)}
@@ -780,7 +780,7 @@ footer a:hover{text-decoration:underline}
     </span>
   </div>
   <div class="pv-flaeche" id="pv-flaeche">
-    <img id="pv-bild" alt="Beitrittserklärung, Seite 1" onclick="tippePdf(event)">
+    <canvas id="pv-bild" role="img" aria-label="Beitrittserklärung, Seite 1" onclick="tippePdf(event)"></canvas>
   </div>
 </div>
 
@@ -867,6 +867,8 @@ function showStep(n){
   setzeKopfzeile('Schritt ' + n + ' von 5 · ' + STEP_NAMES[n-1]);
   nachspielen(document.getElementById('sec-'+n), n >= vorher ? 'enter-fwd' : 'enter-back');
   window.scrollTo({top:0, behavior: bewegungReduziert() ? 'auto' : 'smooth'});
+  // Während der Unterschrift pdf.js schon im Hintergrund laden, damit die Vorschau in Schritt 5 schneller da ist
+  if (n === 4) pdfJsVorladen();
 }
 
 function nextStep(from){
@@ -1271,9 +1273,9 @@ async function rebuildPreview(){
       // Ganze Seite als Bild (pdf.js), Tippen öffnet das Vollbild mit Zoom
       var bild = await zeichnePdfBild(bytes);
       body.classList.remove('pdf-loading');
-      body.innerHTML = '<button type="button" class="pdf-seite" onclick="oeffnePdfVollbild()" aria-label="PDF im Vollbild öffnen und vergrößern">'
-        + '<img src="'+bild+'" alt="Vorschau der Beitrittserklärung, Seite 1"></button>'
+      body.innerHTML = '<button type="button" class="pdf-seite" onclick="oeffnePdfVollbild()" aria-label="PDF im Vollbild öffnen und vergrößern"></button>'
         + '<p class="pdf-tipp">'+ico('zoom')+'Zum Vergrößern antippen</p>';
+      body.querySelector('.pdf-seite').appendChild(bild);
     } catch (e2){
       // Rückfall: PDF wie bisher direkt im Rahmen zeigen
       console.warn('Bildvorschau nicht möglich, zeige das PDF direkt', e2);
@@ -1663,9 +1665,19 @@ function neuerAntrag(){
   window.location.href = window.location.pathname;
 }
 
-// --- PDF als Bild zeigen (pdf.js, wird erst in Schritt 5 geladen) ---
+// --- PDF als Bild zeigen (pdf.js, wird ab Schritt 4 im Hintergrund geladen) ---
 // pdf.js zeichnet nur das fertige PDF. Erzeugt wird es weiterhin von buildPDF() mit pdf-lib.
-var _pdfjsLaden = null;
+var _pdfjsLaden = null, _pdfjsVorgeladen = false;
+
+// Lädt pdf.js und legt den Worker (1,1 MB) in den Zwischenspeicher. Fehler sind hier egal:
+// Schritt 5 versucht es sonst noch einmal und fällt notfalls auf die alte Vorschau zurück.
+function pdfJsVorladen(){
+  if (_pdfjsVorgeladen) return;
+  _pdfjsVorgeladen = true;
+  ladePdfJs().then(function(){
+    return fetch('vendor/pdfjs/pdf.worker.min.js');
+  }).catch(function(){ _pdfjsVorgeladen = false; });
+}
 function ladePdfJs(){
   if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
   if (_pdfjsLaden) return _pdfjsLaden;
@@ -1676,6 +1688,8 @@ function ladePdfJs(){
       var lib = window.pdfjsLib;
       if (!lib){ fehler(new Error('pdf.js fehlt')); return; }
       lib.GlobalWorkerOptions.workerSrc = 'vendor/pdfjs/pdf.worker.min.js';
+      // Ein Worker für alle Vorschauen, wird beim Vorladen in Schritt 4 schon gestartet
+      try { _pdfWorker = new lib.PDFWorker(); } catch(e){ _pdfWorker = null; }
       fertig(lib);
     };
     s.onerror = function(){ _pdfjsLaden = null; fehler(new Error('pdf.js konnte nicht geladen werden')); };
@@ -1684,11 +1698,15 @@ function ladePdfJs(){
   return _pdfjsLaden;
 }
 
-var _pdfBildUrl = null;
+// Die gezeichnete Seite wird direkt als Zeichenfläche gezeigt. Kein Umweg über ein JPEG,
+// das kostete je nach Gerät 1 bis 7 Sekunden.
+var _pdfSeite = null, _pdfWorker = null;
 async function zeichnePdfBild(bytes){
   var lib = await ladePdfJs();
   // Kopie übergeben: pdf.js gibt die Daten an seinen Worker ab, STATE.pdfBytes bleibt so erhalten
-  var doc = await lib.getDocument({ data: new Uint8Array(bytes), verbosity: 0 }).promise;
+  var parameter = { data: new Uint8Array(bytes), verbosity: 0 };
+  if (_pdfWorker) parameter.worker = _pdfWorker;
+  var doc = await lib.getDocument(parameter).promise;
   try {
     var seite = await doc.getPage(1);
     var breite = seite.getViewport({ scale: 1 }).width;
@@ -1696,15 +1714,14 @@ async function zeichnePdfBild(bytes){
     var c = document.createElement('canvas');
     c.width = Math.round(vp.width);
     c.height = Math.round(vp.height);
+    c.setAttribute('role', 'img');
+    c.setAttribute('aria-label', 'Vorschau der Beitrittserklärung, Seite 1');
     var ctx = c.getContext('2d');
     ctx.fillStyle = '#fff';
     ctx.fillRect(0, 0, c.width, c.height);
     await seite.render({ canvasContext: ctx, viewport: vp }).promise;
-    var bild = await new Promise(function(r){ c.toBlob(r, 'image/jpeg', 0.9); });
-    if (!bild) throw new Error('Bild konnte nicht erzeugt werden');
-    if (_pdfBildUrl) URL.revokeObjectURL(_pdfBildUrl);
-    _pdfBildUrl = URL.createObjectURL(bild);
-    return _pdfBildUrl;
+    _pdfSeite = c;
+    return c;
   } finally {
     doc.destroy();
   }
@@ -1715,11 +1732,14 @@ var ZOOMSTUFEN = [1, 1.5, 2, 3];
 var _pvZoom = 1, _pvVon = null;
 
 function oeffnePdfVollbild(){
-  if (!_pdfBildUrl) return;
+  if (!_pdfSeite) return;
   _pvVon = document.activeElement;
   var v = document.getElementById('pdfVollbild');
-  var img = document.getElementById('pv-bild');
-  img.src = _pdfBildUrl;
+  // Kopie der gezeichneten Seite, die Vorschau in Schritt 5 bleibt stehen
+  var ziel = document.getElementById('pv-bild');
+  ziel.width = _pdfSeite.width;
+  ziel.height = _pdfSeite.height;
+  ziel.getContext('2d').drawImage(_pdfSeite, 0, 0);
   v.classList.add('open');
   document.body.classList.add('modal-open');
   setzePdfZoom(1);
