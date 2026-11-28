@@ -11,6 +11,10 @@ Mobile-first Web-App für den **Schützenverein Lau-Brechte e.V., Ochtrup** zur 
 - Pixelnah zur Vereins-Vorlage (Logo, Layout, Datenschutztext)
 - Versand über die Vercel-Funktion `api/send.js` (Resend) an `info@schuetzenverein-lau-brechte.de`,
   mit PDF und JSON-Datei für „Antrag importieren“ in der Mitgliederverwaltung; Kopie an den Antragsteller auf Wunsch
+- Pflichtfelder: Name, Straße, PLZ/Ort, Geburtsdatum, Telefon (mindestens 6 Ziffern); E-Mail freiwillig
+- PDF-Vorschau als Bild der ganzen Seite, Antippen öffnet ein Vollbild mit Zoom
+- Versand fehlgeschlagen oder ohne Internet: Hinweis mit Vereinsadresse zum Kopieren und „PDF teilen“
+  (Handy: Teilen-Menü mit PDF-Anhang, sonst Download)
 - PDF-Download als Rückfallweg
 - Einladungs-Links mit Vorbelegung (`?vorname=…&nachname=…&einlader=…`), Generator (`?gen=1`) und Knopf „Einladen“
 - PWA — installierbar, offline-fähig
@@ -35,7 +39,8 @@ Unverändert geblieben: PDF-Code und Anker, `api/send.js`, `padd.js`, Rechtstext
 ## Stack
 
 - Single-File-HTML + `vendor/`
-- pdf-lib 1.17.1 (lokal)
+- pdf-lib 1.17.1 (lokal) erzeugt das PDF
+- pdf.js 3.11.174 Legacy (lokal, `vendor/pdfjs/`, Apache-2.0) zeichnet nur die Vorschau, erst in Schritt 5 geladen
 - Vercel-Funktion `api/send.js` mit Resend (`RESEND_API_KEY` in Vercel)
 - Service Worker (network-first HTML, cache-first Assets)
 - Deploy: Vercel (Auto-Deploy bei Push auf `main`)
