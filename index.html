@@ -330,6 +330,7 @@ body.sent #sent-view{animation:fcPop .35s var(--spring)}
 footer{text-align:center;padding:16px 16px calc(28px + env(safe-area-inset-bottom,0px));font-size:.8125rem;color:var(--ink2)}
 footer a{color:var(--accent);text-decoration:none;font-weight:600}
 footer a:hover{text-decoration:underline}
+footer .app-version{margin-top:8px;font-size:.8125rem;color:var(--ink2);font-variant-numeric:tabular-nums}
 
 /* ---------- 8 Einladen ---------- */
 .gen-url{display:block;width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line2);border-radius:12px;font:500 .8125rem/1.4 var(--f-mono);background:var(--surface2);color:var(--ink);word-break:break-all}
@@ -727,6 +728,8 @@ footer a:hover{text-decoration:underline}
 <footer>
   Schützenverein Lau-Brechte e.V. &middot; Ochtrup<br>
   <a href="mailto:info@schuetzenverein-lau-brechte.de">info@schuetzenverein-lau-brechte.de</a>
+  <!-- Versionsangabe: bei jedem Release zusammen mit CACHE_VERSION in sw.js hochzählen (pruefen.py prüft das) -->
+  <div class="app-version" id="app-version">Version 16 · Stand 29.11.2026</div>
 </footer>
 
 <!-- EINLADEN: Antragslink für Interessenten erstellen (am Handy als Blatt von unten) -->

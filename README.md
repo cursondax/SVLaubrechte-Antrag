@@ -55,6 +55,11 @@ Unverändert geblieben: PDF-Code und Anker, `api/send.js`, `padd.js`, Rechtstext
 - Service Worker (network-first HTML, cache-first Assets)
 - Deploy: Vercel (Auto-Deploy bei Push auf `main`)
 
+## Version
+
+Unten in der Fußzeile steht „Version N · Stand TT.MM.JJJJ“. N ist dieselbe Nummer wie `CACHE_VERSION`
+in `sw.js` (`svlb-antrag-vN`). Bei jedem Release beide zusammen hochzählen und das Datum anpassen.
+
 ## Lokal entwickeln
 
 ```bash
