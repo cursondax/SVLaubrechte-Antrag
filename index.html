@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#1e4d2b">
+<meta name="theme-color" content="#174D35">
+<meta name="color-scheme" content="light dark">
 <title>Beitrittserklärung — SV Lau-Brechte e.V.</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.png">
@@ -11,74 +12,379 @@
 <script src="padd.js"></script>
 <script src="vendor/pdf-lib/pdf-lib.min.js"></script>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen,Ubuntu,Cantarell,sans-serif;color:#222;background:#f5f5f3;line-height:1.5;overscroll-behavior-y:contain}
-header{background:linear-gradient(140deg,#1e4d2b 0%,#143820 100%);color:#fff;padding:calc(env(safe-area-inset-top) + 24px) 16px 22px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.15)}
-header .logo{display:block;margin:0 auto 12px;max-width:200px;width:55%;height:auto;filter:drop-shadow(0 1px 3px rgba(0,0,0,.2))}
-header h1{margin:0;font-size:1.3rem;font-weight:700;letter-spacing:.4px}
-header .sub{font-size:.78rem;opacity:.85;margin-top:4px}
-main{max-width:680px;margin:0 auto;padding:0 16px 32px}
-.progress{display:flex;gap:6px;margin:16px 0 20px;padding:0}
-.progress .step{flex:1;height:6px;border-radius:3px;background:#d4d4cf;transition:background .25s}
-.progress .step.done{background:#5a8c3e}
-.progress .step.active{background:#1e4d2b}
-.section{background:#fff;border-radius:12px;padding:18px 16px;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:16px}
-.section h2{margin:0 0 14px;font-size:1.15rem;color:#1e4d2b;font-weight:600}
-.section p{margin:8px 0;font-size:.92rem}
-.section .helper{font-size:.82rem;color:#666;margin-top:-4px;margin-bottom:14px}
-label{display:block;margin-bottom:12px;font-size:.88rem;font-weight:500;color:#444}
-label .lbl{display:block;margin-bottom:4px}
-label .req{color:#c0392b}
-input[type=text],input[type=email],input[type=tel],input[type=date]{width:100%;padding:12px 14px;border:1.5px solid #d4d4cf;border-radius:8px;font-size:1rem;font-family:inherit;background:#fff;transition:border-color .15s}
-input:focus{outline:none;border-color:#1e4d2b}
-input.error{border-color:#c0392b;background:#fff5f5}
-.err-msg{display:none;color:#c0392b;font-size:.8rem;margin-top:4px}
-input.error + .err-msg{display:block}
-.checkbox{display:flex;align-items:flex-start;gap:10px;padding:10px;border-radius:8px;background:#f9f9f7;cursor:pointer;user-select:none;margin:12px 0}
-.checkbox input{width:22px;height:22px;flex-shrink:0;margin-top:1px;accent-color:#1e4d2b}
-.checkbox span{flex:1;font-size:.9rem;line-height:1.4}
-.legal{font-size:.82rem;color:#444;background:#f9f9f7;padding:14px;border-radius:8px;margin:12px 0;max-height:280px;overflow-y:auto;border:1px solid #e5e5e0}
-.legal h3{margin:0 0 8px;font-size:.95rem;color:#1e4d2b}
-.sig-wrap{position:relative;margin:12px 0}
-.sig-canvas{display:block;width:100%;height:180px;background:#fff;border:1.5px dashed #b8b8af;border-radius:8px;touch-action:none;cursor:crosshair}
-.sig-canvas.signed{border-style:solid;border-color:#5a8c3e;background:#fafdf7}
-.sig-clear{position:absolute;top:8px;right:8px;background:#fff;border:1px solid #d4d4cf;border-radius:6px;padding:6px 10px;font-size:.78rem;cursor:pointer;color:#666}
-.sig-clear:active{background:#f0f0eb}
-.sig-hint{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#aaa;font-size:.85rem;pointer-events:none;font-style:italic}
-.sig-canvas.signed + .sig-hint{display:none}
-.vorstand-prefilled{display:flex;gap:14px;align-items:center;margin-top:10px;padding:12px 14px;background:#f0f6ed;border:1.5px solid #c8dcb8;border-radius:8px}
-.vorstand-sig-img{width:140px;height:auto;max-height:60px;background:#fff;border-radius:6px;padding:4px 8px;flex-shrink:0;object-fit:contain}
-.vorstand-meta{flex:1;min-width:0;font-size:.88rem;line-height:1.4}
-.vorstand-name{font-weight:600;color:#1e4d2b}
-.vorstand-rolle{color:#5a6b54;font-size:.82rem;margin-top:1px}
-.vorstand-hint{color:#666;font-size:.78rem;margin-top:6px;font-style:italic}
-.nav-bar{display:flex;gap:10px;margin-top:18px}
-.btn{flex:1;padding:14px 16px;border:none;border-radius:10px;font-size:1rem;font-weight:600;font-family:inherit;cursor:pointer;transition:transform .1s,background .15s}
-.btn:active{transform:scale(.97)}
-.btn-primary{background:#1e4d2b;color:#fff}
-.btn-primary:disabled{background:#a8b8ad;cursor:not-allowed}
-.btn-secondary{background:#fff;color:#1e4d2b;border:1.5px solid #1e4d2b}
-.btn-success{background:#5a8c3e;color:#fff}
-.preview-box{background:#f0f4ec;border:1px solid #c8d4bc;border-radius:8px;padding:14px;margin:12px 0;font-size:.88rem}
-.preview-box dt{font-weight:600;color:#1e4d2b;margin-top:6px}
-.preview-box dd{margin:0 0 4px 0}
-.actions-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:16px}
-@media(min-width:480px){.actions-grid{grid-template-columns:1fr 1fr}}
-.success-banner{background:#e8f5e0;border:1px solid #5a8c3e;color:#1e4d2b;padding:14px;border-radius:8px;margin:12px 0;text-align:center;font-weight:500}
-.error-banner{background:#fbe9e7;border:1px solid #c0392b;color:#c0392b;padding:14px;border-radius:8px;margin:12px 0;text-align:center;font-size:.9rem}
-.toggle-photo{margin:14px 0}
-.toggle-photo .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.toggle-photo .opt{padding:14px;border:1.5px solid #d4d4cf;border-radius:8px;text-align:center;font-size:.92rem;font-weight:500;cursor:pointer;background:#fff}
-.toggle-photo .opt.selected{background:#1e4d2b;color:#fff;border-color:#1e4d2b}
-footer{text-align:center;padding:20px 16px;font-size:.78rem;color:#888}
-footer a{color:#1e4d2b;text-decoration:none}
+/* ================================================================
+   FOREST CHROME – Designsystem der Aufnahme-App SV Lau-Brechte
+   Gleiche Variablen wie die Mitgliederverwaltung.
+   Aufbau: 1 Variablen · 2 Grundlagen · 3 Kopfzeile · 4 Schrittanzeige
+           5 Karten und Felder · 6 Knöpfe · 7 Schritte im Einzelnen
+           8 Einladen · 9 Fenster · 10 PC · 11 Bewegung · 12 Tuner
+   ================================================================ */
+
+/* ---------- 1 Variablen ---------- */
+:root{
+  --fc-tanne:#174D35; --fc-emerald:#267653; --fc-deep:#26352D; --fc-chrome:#C7CED0; --fc-frost:#EEF2EF; --fc-pearl:#FAFCFA;
+  --bg:#EEF2EF; --surface:#FAFCFA; --surface2:#F2F6F3; --paper:#FFFFFF;
+  --ink:#1B2A22; --ink2:#4A5A51; --ink3:#66756D;
+  --line:rgba(23,77,53,.13); --line2:rgba(23,77,53,.24);
+  --g1:rgba(250,252,250,.70); --g2:rgba(250,252,250,.82); --g3:rgba(250,252,250,.95); --edge:rgba(255,255,255,.8);
+  --sh1:0 1px 0 rgba(255,255,255,.7) inset,0 6px 18px -12px rgba(23,60,40,.35);
+  --sh2:0 1px 0 rgba(255,255,255,.75) inset,0 12px 30px -16px rgba(23,60,40,.45);
+  --sh3:0 24px 60px -20px rgba(14,30,20,.5);
+  --fill:#174D35; --fill-ink:#FAFCFA; --accent:#267653; --title:#174D35; --sel:rgba(38,118,83,.11);
+  --ok:#24704E; --okbg:rgba(36,112,78,.12); --err:#A8262E; --errbg:rgba(168,38,46,.09);
+  --rim:linear-gradient(115deg,#fbfcfc 0%,#c7ced0 17%,#8d979a 31%,#f1f4f5 47%,#a6afb2 61%,#fdfefe 77%,#b7bfc2 100%);
+  --scrim:rgba(14,22,17,.40);
+  --orb1:rgba(38,118,83,.18); --orb2:rgba(199,206,208,.55); --orb3:rgba(23,77,53,.10);
+  --f-text:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-disp:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI Variable Display","Segoe UI",system-ui,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --ease-std:cubic-bezier(.2,.8,.2,1); --spring:cubic-bezier(.34,1.56,.64,1);
+  --m-check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
+  --m-alert:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7.5v5.5M12 16.5h.01'/%3E%3C/svg%3E");
+  --chk-white:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0E1611; --surface:#16221B; --surface2:#1D2B23; --paper:#FFFFFF;
+  --ink:#E4EBE6; --ink2:#A3B2A9; --ink3:#8C9B93;
+  --line:rgba(199,206,208,.12); --line2:rgba(199,206,208,.22);
+  --g1:rgba(30,45,37,.66); --g2:rgba(30,45,37,.80); --g3:rgba(24,36,29,.96); --edge:rgba(199,206,208,.15);
+  --sh1:0 1px 0 rgba(255,255,255,.05) inset,0 8px 20px -12px rgba(0,0,0,.7);
+  --sh2:0 1px 0 rgba(255,255,255,.07) inset,0 14px 32px -16px rgba(0,0,0,.8);
+  --sh3:0 24px 60px -20px rgba(0,0,0,.85);
+  --fill:#267653; --fill-ink:#FFFFFF; --accent:#7FCFA4; --title:#9ED9B8; --sel:rgba(127,207,164,.13);
+  --ok:#7FCFA4; --okbg:rgba(127,207,164,.14); --err:#F29A9A; --errbg:rgba(242,154,154,.12);
+  --rim:linear-gradient(115deg,#a3acaf 0%,#5d676a 17%,#384043 31%,#d3d9db 47%,#59626a 61%,#e3e8ea 77%,#6b7477 100%);
+  --scrim:rgba(0,0,0,.58);
+  --orb1:rgba(38,118,83,.26); --orb2:rgba(120,135,140,.10); --orb3:rgba(23,77,53,.30);
+  color-scheme:dark;
+}}
+
+/* ---------- 2 Grundlagen ---------- */
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+html,body{margin:0;padding:0}
+body{font-family:var(--f-text);color:var(--ink);background:transparent;line-height:1.5;overscroll-behavior-y:contain;-webkit-font-smoothing:antialiased;min-height:100vh}
+/* Ruhiger Waldgrund, steht still hinter allem */
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(60rem 36rem at 4% -8%,var(--orb1),transparent 70%),radial-gradient(48rem 30rem at 100% 8%,var(--orb2),transparent 70%),radial-gradient(56rem 34rem at 50% 110%,var(--orb3),transparent 70%)}
+body.modal-open{overflow:hidden}
+a{color:var(--accent)}
+::selection{background:color-mix(in srgb,var(--accent) 28%,transparent)}
+:focus{outline:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+::placeholder{color:var(--ink3);opacity:1}
+.ico{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .hidden{display:none!important}
-.spinner{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite;vertical-align:middle;margin-right:6px}
-.pdf-preview{margin:14px 0;border:1px solid #d4d4cf;border-radius:8px;overflow:hidden;background:#fff}
-.pdf-preview .pdf-bar{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:#f0f0eb;font-size:.82rem;color:#444;border-bottom:1px solid #d4d4cf}
-.pdf-preview .pdf-bar button{background:#1e4d2b;color:#fff;border:0;padding:6px 12px;border-radius:6px;font-size:.78rem;cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- 3 Kopfzeile ---------- */
+header.hdr{position:relative;text-align:center;
+  padding:calc(env(safe-area-inset-top,0px) + 30px) max(16px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px))}
+.hdr-start .logo{display:block;width:min(150px,40vw);height:auto;margin:0 auto 10px;mix-blend-mode:multiply}
+.hdr-start h1{margin:0;font:740 1.6rem/1.15 var(--f-disp);letter-spacing:-.02em;color:var(--title)}
+.hdr-start .sub{font-size:.9rem;color:var(--ink2);margin-top:3px}
+.hdr-bar{display:none;align-items:center;gap:.7rem;text-align:left;max-width:680px;margin:0 auto;padding-right:8.2rem}
+.medal{flex:none;width:44px;height:44px;border-radius:50%;padding:2px;background:var(--rim);box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.medal span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#FAFCFA;overflow:hidden}
+.medal img{width:118%;max-width:none;margin-top:12%}
+.hdr-ttl{min-width:0;flex:1}
+.hdr-ttl b{display:block;font:700 1.02rem/1.2 var(--f-disp);letter-spacing:-.01em;color:var(--ink)}
+.hdr-ttl small{display:block;font-size:.8125rem;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr-invite-btn{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:max(14px,env(safe-area-inset-right,0px));
+  display:inline-flex;align-items:center;gap:.4rem;min-height:42px;padding:.4rem .9rem;border-radius:999px;
+  background:var(--g2);border:1px solid var(--edge);box-shadow:var(--sh1);color:var(--ink);font:650 .875rem var(--f-text);cursor:pointer;
+  -webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);transition:transform .35s var(--spring),background .2s}
+.hdr-invite-btn:hover{background:var(--surface)}
+.hdr-invite-btn:active{transform:scale(.96)}
+.hdr-invite-btn .ico{color:var(--accent);width:19px;height:19px}
+/* Kompakte Kopfzeile in den Schritten (V8) */
+body.wiz header.hdr{position:sticky;top:0;z-index:50;padding-top:calc(env(safe-area-inset-top,0px) + 10px);padding-bottom:10px;
+  background:var(--g2);box-shadow:0 10px 30px -22px rgba(14,30,20,.45);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5)}
+body.wiz header.hdr::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--rim);opacity:.95}
+body.wiz .hdr-start{display:none}
+body.wiz .hdr-bar{display:flex}
+body.wiz .hdr-invite-btn{top:calc(env(safe-area-inset-top,0px) + 11px)}
+@media (max-width:419px){body.wiz .hdr-invite-btn .lbl{display:none}body.wiz .hdr-invite-btn{padding:.4rem .7rem}body.wiz .hdr-bar{padding-right:3.6rem}}
+@media (prefers-color-scheme: dark){.hdr-start .logo{mix-blend-mode:normal}}
+
+/* ---------- 4 Schrittanzeige (V9) ---------- */
+main{max-width:680px;margin:0 auto;padding:6px max(16px,env(safe-area-inset-right,0px)) 28px max(16px,env(safe-area-inset-left,0px))}
+.progress{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:12px 0 14px;padding:0;list-style:none}
+.progress .step{position:relative;display:flex;align-items:center;justify-content:center;gap:.45rem;min-width:0;height:30px;padding:0 .5rem;border-radius:999px;
+  background:var(--line);color:var(--ink3);font:700 .8125rem var(--f-text);transition:background .25s,color .25s}
+.progress .step i{display:grid;place-items:center;flex:none;font-style:normal;min-width:1em}
+.progress .step b{display:none;min-width:0;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.progress .step.done{background:var(--sel);color:var(--accent)}
+.progress .step.done i{font-size:0}
+.progress .step.done i::before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:var(--m-check) center/16px no-repeat;mask:var(--m-check) center/16px no-repeat}
+.progress .step.active{background:var(--fill);color:var(--fill-ink);box-shadow:0 4px 10px -4px rgba(23,77,53,.6)}
+.progress .step.active::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:var(--rim);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+@media (min-width:600px){
+  .progress .step{height:36px;justify-content:flex-start;padding:0 .75rem}
+  .progress .step b.kurz{display:block}
+}
+
+/* ---------- 5 Karten und Felder ---------- */
+.section{position:relative;background:var(--g1);border:1px solid var(--edge);border-radius:20px;padding:18px 16px;box-shadow:var(--sh1);margin-bottom:16px;
+  -webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4)}
+.section h2{margin:0 0 12px;font:700 1.2rem/1.25 var(--f-disp);letter-spacing:-.01em;color:var(--title);display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}
+.section p{margin:8px 0;font-size:.95rem}
+.section .helper{font-size:.875rem;color:var(--ink2);margin:-4px 0 14px}
+.badge{display:inline-flex;align-items:center;font:700 .75rem var(--f-text);padding:.22rem .6rem;border-radius:999px;background:var(--sel);color:var(--accent)}
+label{display:block;margin-bottom:12px;font-size:.875rem;font-weight:650;color:var(--ink2)}
+label .lbl{display:block;margin-bottom:5px}
+label .req{color:var(--err)}
+input[type=text],input[type=email],input[type=tel],input[type=date]{display:block;width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--line2);border-radius:12px;
+  font-size:1rem;font-family:inherit;line-height:1.3;background:var(--surface);color:var(--ink);transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+input[type=date]{min-height:48px}
+input[type=date]::-webkit-date-and-time-value{text-align:left}
+input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
+input.error{border-color:var(--err);box-shadow:0 0 0 4px var(--errbg)}
+.err-msg{display:none;align-items:center;gap:.35rem;color:var(--err);font-size:.8125rem;font-weight:600;margin-top:6px}
+.err-msg::before{content:"";flex:none;width:16px;height:16px;background:currentColor;-webkit-mask:var(--m-alert) center/16px no-repeat;mask:var(--m-alert) center/16px no-repeat}
+input.error + .err-msg{display:flex}
+.checkbox{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line2);cursor:pointer;user-select:none;margin:12px 0;color:var(--ink);font-weight:500}
+.checkbox input{-webkit-appearance:none;appearance:none;flex-shrink:0;width:24px;height:24px;margin:0;border:1.5px solid var(--ink2);border-radius:7px;background:var(--surface);cursor:pointer;transition:background .2s,border-color .2s}
+.checkbox input:checked{background:var(--fill) var(--chk-white) center/18px no-repeat;border-color:var(--fill)}
+.checkbox input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.checkbox span{flex:1;font-size:.95rem;line-height:1.45}
+.legal{font-size:.875rem;line-height:1.55;color:var(--ink2);background:var(--surface2);padding:14px;border-radius:14px;margin:12px 0;max-height:300px;overflow-y:auto;border:1px solid var(--line)}
+.legal p{font-size:.875rem;margin:0}
+/* Hinweis an der Stelle statt Popup (V10) */
+.hint{display:flex;align-items:flex-start;gap:.5rem;padding:10px 12px;border-radius:12px;background:var(--errbg);color:var(--err);font-size:.875rem;font-weight:600;line-height:1.4;margin:10px 0}
+.hint .ico{width:18px;height:18px;margin-top:1px}
+.hint:empty{display:none}
+.success-banner,.error-banner{display:flex;align-items:flex-start;gap:.55rem;padding:12px 14px;border-radius:14px;margin:12px 0;font-size:.9rem;line-height:1.45}
+.success-banner{background:var(--okbg);color:var(--ok);border:1px solid color-mix(in srgb,var(--ok) 35%,transparent)}
+.error-banner{background:var(--errbg);color:var(--err);border:1px solid color-mix(in srgb,var(--err) 35%,transparent)}
+.success-banner .ico,.error-banner .ico{width:19px;height:19px;margin-top:1px}
+
+/* ---------- 6 Knöpfe: eine Aktion, ein Stil ---------- */
+.nav-bar{display:flex;gap:10px;margin-top:18px}
+.btn{position:relative;flex:1;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:50px;padding:12px 16px;
+  border:1px solid var(--line2);border-radius:14px;background:var(--g2);color:var(--ink);font:650 1rem/1.2 var(--f-text);text-align:center;cursor:pointer;
+  box-shadow:var(--sh1);transition:transform .35s var(--spring),background .2s,filter .2s}
+.btn:hover{background:var(--surface)}
+.btn:active{transform:scale(.96)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.btn .ico{width:19px;height:19px}
+/* Hauptknopf: Tannengrün mit Chromrand und Lichtreflex */
+.btn-primary,.btn-success{color:var(--fill-ink);border:0;overflow:hidden;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--fill) 82%,#fff) 0%,var(--fill) 46%,color-mix(in srgb,var(--fill) 80%,#000) 100%);
+  box-shadow:0 1px 0 rgba(255,255,255,.32) inset,0 8px 18px -10px rgba(23,77,53,.85)}
+.btn-primary:hover,.btn-success:hover{background:linear-gradient(180deg,color-mix(in srgb,var(--fill) 76%,#fff) 0%,var(--fill) 46%,color-mix(in srgb,var(--fill) 84%,#000) 100%)}
+.btn-primary::before,.btn-success::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:var(--rim);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.btn-primary::after,.btn-success::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.32),transparent);
+  transform:skewX(-18deg);transition:left .7s ease;pointer-events:none}
+@media (hover:hover){.btn-primary:hover::after,.btn-success:hover::after{left:120%}}
+.btn-primary:disabled{filter:saturate(.4)}
+.btn-secondary{background:var(--g2);color:var(--ink);border:1px solid var(--line2)}
+.btn-text{flex:0 0 auto;background:none;border:0;box-shadow:none;color:var(--accent);padding-inline:.55rem}
+.btn-text:hover{background:var(--sel)}
+.btn-sm{flex:0 0 auto;min-height:40px;padding:.4rem .8rem;font-size:.9rem;border-radius:12px}
+.nav-bar .btn{white-space:nowrap}
+.nav-bar .btn-secondary{flex:0 0 auto;padding-inline:1.1rem}
+@media (max-width:400px){.nav-bar .btn{padding-inline:.8rem}.nav-bar{gap:8px}}
+.spinner{display:inline-block;width:16px;height:16px;border:2px solid color-mix(in srgb,currentColor 30%,transparent);border-top-color:currentColor;border-radius:50%;animation:spin .8s linear infinite;vertical-align:middle}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* Zurück und Weiter bleiben am Handy und Tablet unten stehen (V11) */
+@media (max-width:1023px){
+  .nav-bar{position:sticky;bottom:0;z-index:20;margin:18px -16px -18px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));
+    background:var(--g3);border-top:1px solid var(--edge);border-radius:0 0 20px 20px;box-shadow:0 -12px 24px -20px rgba(14,30,20,.45);
+    -webkit-backdrop-filter:blur(28px) saturate(1.5);backdrop-filter:blur(28px) saturate(1.5)}
+}
+@media (max-width:1023px) and (pointer:coarse){body.typing .nav-bar{position:static}}
+
+/* ---------- 7 Schritte im Einzelnen ---------- */
+.inviter-banner{display:flex;align-items:center;gap:.6rem;background:var(--g1);border:1px solid var(--edge);color:var(--ink);padding:10px 14px;border-radius:14px;margin:12px 0 0;font-size:.9rem;box-shadow:var(--sh1)}
+.inviter-banner .ico{color:var(--accent)}
+.inviter-banner strong{color:var(--ink)}
+/* Startschirm */
+.start-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:6px}
+.start-card{display:flex;align-items:center;gap:14px;width:100%;padding:16px;background:var(--g2);border:1px solid var(--edge);border-radius:18px;box-shadow:var(--sh1);
+  color:var(--ink);cursor:pointer;font-family:inherit;text-align:left;transition:transform .35s var(--spring),background .2s}
+.start-card:hover{background:var(--surface)}
+.start-card:active{transform:scale(.98)}
+.start-card .ring{flex:none;width:48px;height:48px;border-radius:50%;padding:1.5px;background:var(--rim)}
+.start-card .ring span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--surface);color:var(--accent)}
+.start-card .ring .ico{width:22px;height:22px}
+.start-card .txt{flex:1;min-width:0}
+.start-card .ttl{display:block;font:700 1.02rem/1.25 var(--f-text);color:var(--ink)}
+.start-card .sub{display:block;font-size:.875rem;color:var(--ink2);line-height:1.4;margin-top:2px}
+.start-card .chev{color:var(--ink3);width:18px;height:18px}
+@media (min-width:600px){
+  .start-grid{grid-template-columns:1fr 1fr}
+  .start-card{flex-direction:column;text-align:center;padding:24px 18px}
+  .start-card .chev{display:none}
+}
+/* Foto und Film: Ja und Nein als echte Knöpfe */
+.toggle-photo{margin:14px 0}
+.toggle-photo .lbl{display:block;font-weight:650;font-size:.95rem;color:var(--ink);margin-bottom:8px}
+.toggle-photo .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.toggle-photo .opt{display:flex;align-items:center;justify-content:center;gap:.45rem;min-height:58px;padding:10px;border:1.5px solid var(--line2);border-radius:16px;
+  background:var(--g2);color:var(--ink);font:650 .95rem/1.25 var(--f-text);cursor:pointer;transition:transform .35s var(--spring),background .2s,border-color .2s,color .2s}
+.toggle-photo .opt:active{transform:scale(.97)}
+.toggle-photo .opt .ico{display:none;width:20px;height:20px;stroke-width:2.4}
+.toggle-photo .opt.selected{border-color:var(--accent);background:var(--sel);color:var(--accent)}
+.toggle-photo .opt.selected .ico{display:block}
+/* Unterschrift: weißes Papier in beiden Modi, nichts darüber */
+.sig-block{margin:4px 0 14px}
+.sig-block > .lbl{display:block;font-weight:650;font-size:.9rem;color:var(--ink);margin-bottom:6px}
+.sig-block > .lbl em{font-style:normal;font-weight:500;color:var(--ink2)}
+.sig-wrap{position:relative;margin:0}
+.sig-canvas{display:block;width:100%;height:180px;border:1.5px dashed #B8BEB9;border-radius:14px;touch-action:none;cursor:crosshair;
+  background:var(--paper) linear-gradient(#C9CFCB,#C9CFCB) no-repeat 16px calc(100% - 38px)/calc(100% - 32px) 1px}
+.sig-canvas.signed{border-style:solid;border-color:var(--fc-emerald)}
+.sig-hint{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:80%;text-align:center;color:#6E7772;font-size:.875rem;pointer-events:none}
+.sig-canvas.signed + .sig-hint{display:none}
+.sig-x{position:absolute;left:16px;bottom:42px;font:600 .95rem var(--f-text);color:#9AA39E;pointer-events:none}
+.sig-ok{position:absolute;left:10px;top:10px;display:none;align-items:center;gap:.25rem;font:700 .75rem var(--f-text);color:#24704E;background:rgba(36,112,78,.1);padding:.22rem .55rem;border-radius:999px;pointer-events:none}
+.sig-ok .ico{width:14px;height:14px;stroke-width:2.6}
+.sig-canvas.signed ~ .sig-ok{display:inline-flex}
+.sig-clear{position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;gap:.3rem;min-height:36px;padding:.3rem .7rem;border-radius:10px;
+  border:1px solid #DDE2DE;background:#fff;color:#4A5A51;font:600 .8125rem var(--f-text);cursor:pointer}
+.sig-clear:active{background:#F0F3F1}
+.sig-clear .ico{width:15px;height:15px}
+.vorstand-block{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.vorstand-block > .lbl{display:block;font-weight:650;font-size:.9rem;color:var(--ink)}
+.vorstand-block > .lbl em{font-style:normal;font-weight:500;color:var(--ink2)}
+.vorstand-prefilled{display:flex;gap:14px;align-items:center;margin-top:8px;padding:12px 14px;background:var(--g2);border:1px solid var(--edge);border-radius:16px;box-shadow:var(--sh1)}
+.vorstand-sig-img{flex-shrink:0;width:140px;height:auto;max-height:60px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:4px 8px;object-fit:contain}
+.vorstand-meta{flex:1;min-width:0;font-size:.9rem;line-height:1.4}
+.vorstand-name{font-weight:700;color:var(--ink)}
+.vorstand-rolle{color:var(--ink2);font-size:.8125rem;margin-top:1px}
+.vorstand-hint{color:var(--ink2);font-size:.8125rem;margin-top:6px}
+/* Vorschau und Versand */
+.preview-box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:12px 0;font-size:.9rem}
+.preview-box dl{margin:0}
+.preview-box dt{margin:0;color:var(--ink2);font-size:.8125rem}
+.preview-box dd{margin:0 0 8px;color:var(--ink);font-weight:600;min-width:0;overflow-wrap:anywhere}
+.preview-box dd:last-child{margin-bottom:0}
+@media (min-width:480px){
+  .preview-box dl{display:grid;grid-template-columns:fit-content(11rem) minmax(0,1fr);gap:6px 16px}
+  .preview-box dt{font-size:.9rem}
+  .preview-box dd{margin:0}
+}
+.pdf-preview{margin:14px 0;border-radius:16px;padding:1.5px;background:var(--rim);box-shadow:0 10px 24px -14px rgba(10,30,20,.6)}
+.pdf-inner{border-radius:14.5px;overflow:hidden;background:var(--surface)}
+.pdf-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px .5rem;padding:7px 8px 7px 14px;background:var(--surface2);border-bottom:1px solid var(--line);font-size:.875rem;color:var(--ink)}
+.pdf-bar strong{display:flex;align-items:center;gap:.4rem;white-space:nowrap}
+.pdf-bar strong .ico{color:var(--accent)}
+.pdf-bar .acts{display:flex;align-items:center;gap:4px}
+@media (max-width:479px){
+  .pdf-bar{padding:8px}
+  .pdf-bar strong{padding-left:6px}
+  .pdf-bar .acts{flex:1 1 100%}
+  .pdf-bar .acts #btn-pdf{flex:1}
+}
 .pdf-preview iframe{display:block;width:100%;height:520px;border:0;background:#888}
-.pdf-preview .pdf-loading{padding:24px;text-align:center;color:#666;font-size:.9rem}
+.pdf-loading{padding:28px;text-align:center;color:var(--ink2);font-size:.9rem}
+.pdf-loading.err{color:var(--err)}
+/* Erfolgsansicht nach dem Absenden (V13) */
+.sent-view{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:4px 0 6px}
+.okmark{width:64px;height:64px;border-radius:50%;padding:2px;background:var(--rim);box-shadow:0 10px 24px -12px rgba(23,77,53,.7)}
+.okmark span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#24704E;color:#fff}
+.okmark svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.okmark path{stroke-dasharray:24;animation:draw .45s .15s ease-out both}
+.sent-view h3{margin:0;font:740 1.45rem/1.2 var(--f-disp);letter-spacing:-.02em;color:var(--title)}
+.sent-view p{margin:0;color:var(--ink2);font-size:.95rem}
+.sent-view p strong{color:var(--ink);overflow-wrap:anywhere}
+.sent-next{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:.95rem}
+.sent-next li{display:flex;gap:.55rem;align-items:flex-start;color:var(--ink)}
+.sent-next .ico{color:var(--accent);margin-top:1px}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px}
+.btnrow .btn{flex:0 0 auto}
+body.sent #sec-5 .helper,body.sent #preview,body.sent #copy-wrap,body.sent #nav-5,body.sent #btn-pdf{display:none}
+body.sent #sent-view{animation:fcPop .35s var(--spring)}
+footer{text-align:center;padding:16px 16px calc(28px + env(safe-area-inset-bottom,0px));font-size:.8125rem;color:var(--ink3)}
+footer a{color:var(--accent);text-decoration:none;font-weight:600}
+footer a:hover{text-decoration:underline}
+
+/* ---------- 8 Einladen ---------- */
+.gen-url{display:block;width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line2);border-radius:12px;font:500 .8125rem/1.4 var(--f-mono);background:var(--surface2);color:var(--ink);word-break:break-all}
+.gen-status{display:flex;align-items:center;justify-content:center;gap:.35rem;font-size:.875rem;color:var(--ok);font-weight:650;text-align:center;margin-top:10px;min-height:1.3em}
+.gen-status .ico{width:18px;height:18px;stroke-width:2.5}
+.actions-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.actions-grid .btn{flex-direction:column;gap:.3rem;min-height:66px;padding:.55rem .3rem;border:0;border-radius:14px;background:var(--sel);color:var(--accent);box-shadow:none;font-size:.875rem}
+.actions-grid .btn:hover{background:color-mix(in srgb,var(--accent) 18%,transparent)}
+.actions-grid .btn::before,.actions-grid .btn::after{display:none}
+.actions-grid .btn .ico{width:22px;height:22px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+#sec-gen{margin-top:14px}
+
+/* ---------- 9 Fenster: am Handy als Blatt von unten ---------- */
+.modal-bg{position:fixed;inset:0;z-index:9000;display:none;align-items:flex-end;justify-content:center;background:var(--scrim)}
+.modal-bg.open{display:flex;animation:fcFade .2s var(--ease-std)}
+.modal{width:100%;max-width:560px;max-height:92vh;overflow-y:auto;background:var(--g3);border:1px solid var(--edge);border-bottom:0;border-radius:26px 26px 0 0;box-shadow:var(--sh3);
+  -webkit-backdrop-filter:blur(28px) saturate(1.5);backdrop-filter:blur(28px) saturate(1.5);padding-bottom:env(safe-area-inset-bottom,0px)}
+.modal-bg.open .modal{animation:fcSheet .32s var(--ease-std)}
+.modal-grab{display:block;width:38px;height:5px;border-radius:3px;background:var(--line2);margin:8px auto 0}
+.modal-hd{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:8px 12px 10px 20px;border-bottom:1px solid var(--line)}
+.modal-hd h3{margin:0;font:700 1.08rem var(--f-disp);display:flex;align-items:center;gap:.45rem;color:var(--ink)}
+.modal-hd h3 .ico{color:var(--accent)}
+.modal-close{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;border:1px solid var(--line2);background:var(--g1);color:var(--ink);cursor:pointer;flex:none}
+.modal-close:hover{background:var(--surface)}
+.modal-bd{padding:16px 20px}
+.modal-bd p.intro{margin:0 0 14px;font-size:.9rem;color:var(--ink2);line-height:1.5}
+.modal-bd .btn-primary{width:100%}
+.modal-result{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.modal-ft{display:flex;justify-content:flex-end;padding:12px 20px 16px;border-top:1px solid var(--line)}
+@media (min-width:600px){
+  .modal-bg{align-items:center;padding:24px}
+  .modal{border-radius:24px;border-bottom:1px solid var(--edge);padding-bottom:0}
+  .modal-bg.open .modal{animation:fcPop .28s var(--spring)}
+  .modal-grab{display:none}
+  .modal-hd{padding-top:14px}
+}
+
+/* ---------- 10 PC: Schritte links, Inhalt Mitte, PDF rechts (V14) ---------- */
+@media (min-width:1024px){
+  body.wiz .hdr-bar{max-width:1180px}
+  body.steps main{max-width:1180px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:0 24px;align-items:start}
+  body.steps .inviter-banner{grid-column:1/-1}
+  body.steps .section{grid-column:2;margin-top:16px}
+  body.steps .progress{grid-column:1;position:sticky;top:96px;display:flex;flex-direction:column;gap:4px;margin:16px 0 0;padding:10px;border-radius:20px;
+    background:var(--g1);border:1px solid var(--edge);box-shadow:var(--sh1);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4)}
+  body.steps .progress .step{height:auto;min-height:46px;padding:8px 10px;gap:.7rem;border-radius:12px;background:none;color:var(--ink2);box-shadow:none;font-size:.95rem}
+  body.steps .progress .step::before{display:none}
+  body.steps .progress .step i{width:28px;height:28px;border-radius:50%;background:var(--sel);color:var(--accent);font-size:.8125rem}
+  body.steps .progress .step.done i{font-size:0}
+  body.steps .progress .step.active{background:var(--sel);color:var(--ink)}
+  body.steps .progress .step.active i{background:var(--fill);color:var(--fill-ink);position:relative}
+  body.steps .progress .step b.kurz{display:none}
+  body.steps .progress .step b.lang{display:block;font-weight:600}
+  body.steps #sec-5:not(.hidden){display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:0 22px;align-items:start}
+  body.steps #sec-5 > *{grid-column:1}
+  body.steps #sec-5 > .pdf-preview{grid-column:2;grid-row:1 / span 9;margin:0}
+  body.steps #sec-5 .pdf-preview iframe{height:560px}
+  main > #sec-start,main > #sec-gen{max-width:680px;margin-left:auto;margin-right:auto}
+}
+
+/* ---------- 11 Bewegung ---------- */
+@keyframes fcFwd{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+@keyframes fcBack{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@keyframes fcFade{from{opacity:0}to{opacity:1}}
+@keyframes fcPop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes fcSheet{from{transform:translateY(100%)}to{transform:none}}
+@keyframes fcShake{0%,100%{transform:none}25%{transform:translateX(-5px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
+@keyframes draw{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+.enter-fwd{animation:fcFwd .26s var(--ease-std)}
+.enter-back{animation:fcBack .26s var(--ease-std)}
+.shake{animation:fcShake .38s ease-in-out}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+@media (prefers-reduced-transparency: reduce){
+  .section,.hdr-invite-btn,body.wiz header.hdr,.nav-bar,.modal,.progress,.inviter-banner,.start-card,.vorstand-prefilled{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--surface)!important}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  :root{--g1:var(--surface);--g2:var(--surface);--g3:var(--surface)}
+}
+
+/* ---------- 12 Koordinaten-Tuner (?debug=1, unverändert) ---------- */
 #debugTuner{position:fixed;right:8px;top:8px;width:240px;max-height:90vh;overflow-y:auto;background:#222;color:#fff;padding:10px;border-radius:8px;font-size:.75rem;z-index:9999;box-shadow:0 4px 12px rgba(0,0,0,.4)}
 #debugTuner h3{margin:0 0 8px;font-size:.85rem;color:#a8d990}
 #debugTuner .row{display:flex;align-items:center;gap:4px;margin-bottom:4px;font-family:monospace;font-size:.7rem}
@@ -87,103 +393,72 @@ footer a{color:#1e4d2b;text-decoration:none}
 #debugTuner button:hover{background:#5a8c3e}
 #debugTuner .actions{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
 #debugTuner .actions button{padding:6px 10px;flex:1}
-@keyframes spin{to{transform:rotate(360deg)}}
-.inviter-banner{background:#e8f5e0;border:1px solid #5a8c3e;color:#1e4d2b;padding:10px 14px;border-radius:8px;margin:14px 0 0;font-size:.88rem;text-align:center}
-.inviter-banner strong{color:#1e4d2b}
-.start-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:6px}
-@media(min-width:560px){.start-grid{grid-template-columns:1fr 1fr}}
-.start-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:24px 18px;background:#f7faf3;border:2px solid #d4e0c8;border-radius:14px;color:#1e4d2b;cursor:pointer;font-family:inherit;transition:transform .1s,border-color .15s,background .15s}
-.start-card:hover{border-color:#5a8c3e;background:#eef5e6}
-.start-card:active{transform:scale(.98)}
-.start-card .ico{font-size:2rem;line-height:1}
-.start-card .ttl{font-size:1.02rem;font-weight:700}
-.start-card .sub{font-size:.82rem;color:#516a4a;font-weight:400;line-height:1.4}
-.hdr-invite-btn{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 14px;font-size:.82rem;font-weight:600;font-family:inherit;cursor:pointer;backdrop-filter:blur(4px);transition:background .15s,transform .1s}
-.hdr-invite-btn:hover{background:rgba(255,255,255,.28)}
-.hdr-invite-btn:active{transform:scale(.96)}
-header{position:relative}
-.modal-bg{position:fixed;inset:0;background:rgba(20,40,28,.55);z-index:9000;display:none;align-items:flex-start;justify-content:center;padding:24px 12px;overflow-y:auto;backdrop-filter:blur(2px)}
-.modal-bg.open{display:flex}
-.modal{background:#fff;border-radius:14px;max-width:520px;width:100%;box-shadow:0 14px 48px rgba(0,0,0,.25);overflow:hidden;margin:auto}
-.modal-hd{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid #ececea;background:#f8f8f5}
-.modal-hd h3{margin:0;font-size:1.05rem;color:#1e4d2b}
-.modal-close{background:none;border:none;font-size:1.3rem;color:#999;cursor:pointer;line-height:1;padding:4px 8px;border-radius:6px}
-.modal-close:hover{background:#ececea;color:#333}
-.modal-bd{padding:18px 20px}
-.modal-bd p.intro{margin:0 0 14px;font-size:.88rem;color:#555;line-height:1.5}
-.modal-bd label{display:block;margin-bottom:10px}
-.modal-bd .lbl{display:block;margin-bottom:4px;font-size:.85rem;color:#444;font-weight:600}
-.modal-bd input[type="text"]{width:100%;padding:10px 12px;border:1.5px solid #d4d4cf;border-radius:8px;font-size:.95rem;font-family:inherit;box-sizing:border-box}
-.modal-bd input[type="text"]:focus{outline:none;border-color:#1e4d2b}
-.modal-ft{padding:12px 20px;border-top:1px solid #ececea;background:#f8f8f5;display:flex;justify-content:flex-end}
-.modal .gen-url{background:#f4f4f1;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.78rem;color:#333}
-.modal .gen-status{margin-top:8px;font-size:.82rem;color:#5a8c3e;min-height:1.2em}
-.modal .actions-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
-.modal .actions-grid .btn{padding:10px 8px;font-size:.85rem;flex:initial}
-@media (max-width:520px){.modal .actions-grid{grid-template-columns:1fr;gap:6px}}
-@media (prefers-color-scheme:dark){
-  .modal{background:#2a2a26}
-  .modal-hd,.modal-ft{background:#222220;border-color:#3a3a35}
-  .modal-hd h3{color:#a8d18a}
-  .modal-bd p.intro,.modal-bd .lbl{color:#cfcfcb}
-  .modal-bd input[type="text"]{background:#1f1f1d;color:#eee;border-color:#3a3a35}
-  .modal .gen-url{background:#1f1f1d;color:#eee}
-  .modal-close{color:#bbb}
-  .modal-close:hover{background:#3a3a35;color:#fff}
-}
-.gen-url{width:100%;padding:10px 12px;border:1.5px solid #d4d4cf;border-radius:8px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;background:#f9f9f7;color:#222;word-break:break-all}
-.gen-status{font-size:.85rem;color:#5a8c3e;font-weight:600;text-align:center;margin-top:10px;min-height:1.2em}
-@media (prefers-color-scheme: dark){
-  body{background:#1a1a1a;color:#e5e5e0}
-  .section{background:#262624;color:#e5e5e0}
-  .section h2{color:#a8d990}
-  label{color:#bbb}
-  input[type=text],input[type=email],input[type=tel],input[type=date]{background:#1a1a1a;color:#e5e5e0;border-color:#3a3a38}
-  .checkbox,.legal{background:#1a1a1a;color:#d0d0c8;border-color:#3a3a38}
-  .legal h3{color:#a8d990}
-  .sig-canvas{background:#fff}
-  .btn-secondary{background:#262624;color:#a8d990;border-color:#a8d990}
-  .preview-box{background:#1f2a1c;border-color:#3a4a30;color:#d0d0c8}
-  .preview-box dt{color:#a8d990}
-  .toggle-photo .opt{background:#262624;border-color:#3a3a38;color:#e5e5e0}
-  .toggle-photo .opt.selected{background:#5a8c3e;border-color:#5a8c3e}
-}
 </style>
 </head>
 <body>
-<header>
-  <button class="hdr-invite-btn" onclick="openInviteModal()" title="Antragslink für Interessenten erstellen">&#128231; Einladen</button>
-  <img src="logo-white.png" alt="Schützenverein Lau-Brechte e.V." class="logo">
-  <h1>Beitrittserklärung</h1>
-  <div class="sub">Online-Mitgliedsantrag</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L3 10.5l7 3 3 7zM10 13.5L21 3"/></symbol>
+  <symbol id="i-userplus" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 20c1.2-3.6 4-5 7-5s5.8 1.4 7 5M19 8v6M16 11h6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v11M7.5 9.5L12 14l4.5-4.5M4 19h16"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 18.5V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H8z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 13l2.5-8h11L20 13v6H4zM4 13h4.5l1.5 2.5h4l1.5-2.5H20"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+</svg>
+
+<header class="hdr" id="hdr">
+  <div class="hdr-start">
+    <picture>
+      <source srcset="logo-white.png" media="(prefers-color-scheme: dark)">
+      <img src="logo-orig.png" alt="Schützenverein Lau-Brechte e.V." class="logo" width="150" height="150">
+    </picture>
+    <h1>Beitrittserklärung</h1>
+    <div class="sub">Online-Mitgliedsantrag</div>
+  </div>
+  <div class="hdr-bar">
+    <span class="medal"><span><img src="logo-vogel-pdf.png" alt=""></span></span>
+    <div class="hdr-ttl"><b>Beitrittserklärung</b><small id="hdr-step" aria-live="polite">Online-Mitgliedsantrag</small></div>
+  </div>
+  <button type="button" class="hdr-invite-btn" onclick="openInviteModal()" title="Antragslink für Interessenten erstellen" aria-label="Einladungs-Link erstellen"><svg class="ico" aria-hidden="true"><use href="#i-userplus"/></svg><span class="lbl">Einladen</span></button>
 </header>
 
 <main>
   <div class="inviter-banner hidden" id="inviter-banner">
-    Eingeladen von <strong id="inviter-name"></strong> — willkommen bei den Lau-Brechte-Schützen!
+    <svg class="ico" aria-hidden="true"><use href="#i-userplus"/></svg>
+    <span>Eingeladen von <strong id="inviter-name"></strong> — willkommen bei den Lau-Brechte-Schützen!</span>
   </div>
-  <div class="progress hidden" id="progress">
-    <span class="step active" data-step="1"></span>
-    <span class="step" data-step="2"></span>
-    <span class="step" data-step="3"></span>
-    <span class="step" data-step="4"></span>
-    <span class="step" data-step="5"></span>
-  </div>
+  <ol class="progress hidden" id="progress" aria-label="Fortschritt des Antrags">
+    <li class="step active" data-step="1"><i>1</i><b class="kurz">Daten</b><b class="lang">Persönliche Daten</b></li>
+    <li class="step" data-step="2"><i>2</i><b class="kurz">Datenschutz</b><b class="lang">Datenschutz</b></li>
+    <li class="step" data-step="3"><i>3</i><b class="kurz">Foto</b><b class="lang">Foto und Film</b></li>
+    <li class="step" data-step="4"><i>4</i><b class="kurz">Unterschrift</b><b class="lang">Unterschrift</b></li>
+    <li class="step" data-step="5"><i>5</i><b class="kurz">Versand</b><b class="lang">Vorschau und Versand</b></li>
+  </ol>
 
   <!-- STARTSCHIRM: Wahl zwischen Direkt-Ausfüllen oder Einladen -->
   <section class="section" id="sec-start">
     <h2>Was möchtest du tun?</h2>
     <p class="helper">Du kannst den Antrag direkt am Handy ausfüllen — oder einem Interessenten einen personalisierten Link schicken, damit er sich selbst eintragen kann.</p>
     <div class="start-grid">
-      <button class="start-card" onclick="startWizard()">
-        <span class="ico">📝</span>
-        <span class="ttl">Antrag jetzt ausfüllen</span>
-        <span class="sub">Daten eintragen, am Handy unterschreiben, fertig.</span>
+      <button type="button" class="start-card" onclick="startWizard()">
+        <span class="ring"><span><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg></span></span>
+        <span class="txt"><span class="ttl">Antrag jetzt ausfüllen</span><span class="sub">Daten eintragen, am Handy unterschreiben, fertig.</span></span>
+        <svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg>
       </button>
-      <button class="start-card" onclick="startGenerator()">
-        <span class="ico">📧</span>
-        <span class="ttl">Einladung verschicken</span>
-        <span class="sub">Personalisierten Antragslink per WhatsApp oder E-Mail teilen.</span>
+      <button type="button" class="start-card" onclick="startGenerator()">
+        <span class="ring"><span><svg class="ico" aria-hidden="true"><use href="#i-send"/></svg></span></span>
+        <span class="txt"><span class="ttl">Einladung verschicken</span><span class="sub">Personalisierten Antragslink per WhatsApp oder E-Mail teilen.</span></span>
+        <svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg>
       </button>
     </div>
   </section>
@@ -224,7 +499,8 @@ header{position:relative}
     </label>
 
     <div class="nav-bar">
-      <button class="btn btn-primary" onclick="nextStep(1)">Weiter &rarr;</button>
+      <button type="button" class="btn btn-secondary" onclick="backToStart()"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>Start</button>
+      <button type="button" class="btn btn-primary" onclick="nextStep(1)">Weiter<svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></button>
     </div>
   </section>
 
@@ -235,60 +511,68 @@ header{position:relative}
       <p>Ich willige ein, dass der oben genannte Verein als verantwortliche Stelle, die in der Beitrittserklärung erhobenen personenbezogenen Daten wie Name, Vorname, Geburtsdatum, Adresse, E-Mail-Adresse, Telefonnummer, Funktion im Verein und Bankverbindung ausschließlich zum Zwecke der Mitgliederverwaltung, des Beitragseinzuges und der Übermittlung von Vereinsinformationen durch den Verein verarbeitet und genutzt werden. Eine Übermittlung von Daten an externe Dritte (z.B. Postdienstleister) findet nur im Rahmen der in der Satzung festgelegte Zwecke statt. Diese Datenübermittlungen sind notwendig zum Zwecke der Organisation. Eine Datennutzung für Werbezwecke findet nicht statt. Bei Beendigung der Mitgliedschaft werden die personenbezogenen Daten gelöscht, soweit sie nicht entsprechend der gesetzlichen Vorgaben aufbewahrt werden müssen. Jedes Mitglied hat im Rahmen der Vorgaben des Bundesdatenschutzgesetzes/Datenschutzgrundverordnung das Recht auf Auskunft über die personenbezogenen Daten, die zu seiner Person bei der verantwortlichen Stelle gespeichert sind. Außerdem hat das Mitglied, im Falle von fehlerhaften Daten, ein Korrekturrecht.</p>
     </div>
     <label class="checkbox">
-      <input type="checkbox" id="c-datenschutz">
+      <input type="checkbox" id="c-datenschutz" aria-describedby="hint-datenschutz">
       <span>Ich willige in die Verarbeitung meiner Daten gemäß obiger Datenschutzbestimmungen ein.</span>
     </label>
+    <div class="hint" id="hint-datenschutz" role="alert"></div>
     <div class="nav-bar">
-      <button class="btn btn-secondary" onclick="prevStep(2)">&larr; Zurück</button>
-      <button class="btn btn-primary" onclick="nextStep(2)">Weiter &rarr;</button>
+      <button type="button" class="btn btn-secondary" onclick="prevStep(2)"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>Zurück</button>
+      <button type="button" class="btn btn-primary" onclick="nextStep(2)">Weiter<svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></button>
     </div>
   </section>
 
   <!-- SCHRITT 3: Foto/Film (freiwillig) -->
   <section class="section hidden" id="sec-3">
-    <h2>Foto- und Filmaufnahmen</h2>
+    <h2>Foto- und Filmaufnahmen <span class="badge">freiwillig</span></h2>
     <p class="helper">Diese Einwilligung ist freiwillig.</p>
     <div class="legal">
       <p>Ich willige ein, dass im Rahmen von Veranstaltungen angefertigte Foto- und Filmaufnahmen für Veröffentlichungen, Berichte, in Printmedien, Neuen Medien und auf der Internetseite des Vereines und seinen übergeordneten Verbänden unentgeltlich verwendet werden dürfen. Eine Verwendung der Aufnahmen für andere als die beschriebenen Zwecke oder ein Inverkehrbringen durch Überlassung der Aufnahmen an Dritte ist unzulässig. Diese Einwilligung ist freiwillig. Sie kann jederzeit mit Wirkung für die Zukunft widerrufen werden.</p>
     </div>
-    <div class="toggle-photo">
-      <span class="lbl">Möchtest du dieser Einwilligung zustimmen?</span>
+    <div class="toggle-photo" role="group" aria-labelledby="photo-frage">
+      <span class="lbl" id="photo-frage">Möchtest du dieser Einwilligung zustimmen?</span>
       <div class="opts">
-        <div class="opt" data-photo="ja" onclick="setPhoto('ja')">Ja, ich willige ein</div>
-        <div class="opt" data-photo="nein" onclick="setPhoto('nein')">Nein</div>
+        <button type="button" class="opt" data-photo="ja" aria-pressed="false" onclick="setPhoto('ja')"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Ja, ich willige ein</button>
+        <button type="button" class="opt" data-photo="nein" aria-pressed="false" onclick="setPhoto('nein')"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Nein</button>
       </div>
     </div>
+    <div class="hint" id="hint-photo" role="alert"></div>
     <div class="nav-bar">
-      <button class="btn btn-secondary" onclick="prevStep(3)">&larr; Zurück</button>
-      <button class="btn btn-primary" onclick="nextStep(3)" id="btn-step3">Weiter &rarr;</button>
+      <button type="button" class="btn btn-secondary" onclick="prevStep(3)"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>Zurück</button>
+      <button type="button" class="btn btn-primary" onclick="nextStep(3)" id="btn-step3">Weiter<svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></button>
     </div>
   </section>
 
   <!-- SCHRITT 4: Unterschrift(en) -->
   <section class="section hidden" id="sec-4">
     <h2>Unterschrift</h2>
-    <p class="helper">Mit dem Finger oder Stylus auf dem grauen Feld unterschreiben.</p>
+    <p class="helper">Mit dem Finger, einem Stift oder der Maus in das weiße Feld unterschreiben.</p>
 
-    <div>
-      <span class="lbl"><strong>1. Datenschutz</strong> — Unterschrift Mitglied / gesetzlicher Vertreter</span>
+    <div class="sig-block">
+      <span class="lbl">1 · Datenschutz <em>· Unterschrift Mitglied / gesetzlicher Vertreter</em></span>
       <div class="sig-wrap">
-        <canvas class="sig-canvas" id="sig-1" width="600" height="180"></canvas>
-        <div class="sig-hint">Hier unterschreiben</div>
-        <button class="sig-clear" onclick="clearSig(1)">Löschen</button>
+        <canvas class="sig-canvas" id="sig-1" width="600" height="180" aria-label="Unterschriftsfeld Datenschutz"></canvas>
+        <div class="sig-hint">Mit Finger oder Stift hier unterschreiben</div>
+        <span class="sig-x" aria-hidden="true">×</span>
+        <span class="sig-ok"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>unterschrieben</span>
+        <button type="button" class="sig-clear" onclick="clearSig(1)"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>Löschen</button>
       </div>
     </div>
 
-    <div id="sig-2-wrap" class="hidden">
-      <span class="lbl" style="margin-top:14px;display:block"><strong>2. Foto-/Filmaufnahmen</strong> — Unterschrift Mitglied / gesetzlicher Vertreter</span>
+    <div id="sig-2-wrap" class="sig-block hidden">
+      <span class="lbl">2 · Foto- und Filmaufnahmen <em>· Unterschrift Mitglied / gesetzlicher Vertreter</em></span>
       <div class="sig-wrap">
-        <canvas class="sig-canvas" id="sig-2" width="600" height="180"></canvas>
-        <div class="sig-hint">Hier unterschreiben</div>
-        <button class="sig-clear" onclick="clearSig(2)">Löschen</button>
+        <canvas class="sig-canvas" id="sig-2" width="600" height="180" aria-label="Unterschriftsfeld Foto- und Filmaufnahmen"></canvas>
+        <div class="sig-hint">Mit Finger oder Stift hier unterschreiben</div>
+        <span class="sig-x" aria-hidden="true">×</span>
+        <span class="sig-ok"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>unterschrieben</span>
+        <button type="button" class="sig-clear" onclick="clearSig(2)"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>Löschen</button>
       </div>
     </div>
 
-    <div style="margin-top:18px;padding-top:14px;border-top:1px solid #e5e5e0">
-      <span class="lbl" style="display:block"><strong>3. Vereinsvorstand</strong> — bereits unterzeichnet</span>
+    <div class="hint" id="hint-sig" role="alert"></div>
+
+    <div class="vorstand-block">
+      <span class="lbl">3 · Vereinsvorstand <em>· bereits unterzeichnet</em></span>
       <div class="vorstand-prefilled">
         <img src="vorstand-signatur.png" alt="Unterschrift Bert Steven, Schriftführer" class="vorstand-sig-img">
         <div class="vorstand-meta">
@@ -300,8 +584,8 @@ header{position:relative}
     </div>
 
     <div class="nav-bar">
-      <button class="btn btn-secondary" onclick="prevStep(4)">&larr; Zurück</button>
-      <button class="btn btn-primary" onclick="nextStep(4)">Vorschau &rarr;</button>
+      <button type="button" class="btn btn-secondary" onclick="prevStep(4)"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>Zurück</button>
+      <button type="button" class="btn btn-primary" onclick="nextStep(4)">Vorschau<svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></button>
     </div>
   </section>
 
@@ -309,63 +593,84 @@ header{position:relative}
   <section class="section hidden" id="sec-5">
     <h2>Vorschau &amp; Versand</h2>
     <p class="helper">Hier siehst du das fertige PDF — wenn alles passt, herunterladen oder per E-Mail senden.</p>
+
+    <div class="sent-view hidden" id="sent-view" tabindex="-1">
+      <div class="okmark"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></div>
+      <h3>Dein Antrag ist beim Vorstand</h3>
+      <p id="sent-text"></p>
+      <ul class="sent-next">
+        <li><svg class="ico" aria-hidden="true"><use href="#i-inbox"/></svg>Der Vorstand meldet sich bei dir, um die Aufnahme zu bestätigen.</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg>Das PDF kannst du jederzeit noch einmal speichern.</li>
+      </ul>
+      <div class="btnrow">
+        <button type="button" class="btn btn-secondary" onclick="generateAndDownload()"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>PDF herunterladen</button>
+        <button type="button" class="btn btn-text" onclick="neuerAntrag()"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Neuen Antrag beginnen</button>
+      </div>
+    </div>
+
     <div class="preview-box" id="preview"></div>
 
     <div class="pdf-preview">
-      <div class="pdf-bar">
-        <span><strong>📄 PDF-Vorschau</strong></span>
-        <button onclick="rebuildPreview()" id="btn-rebuild">⟲ Neu erzeugen</button>
+      <div class="pdf-inner">
+        <div class="pdf-bar">
+          <strong><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg>PDF-Vorschau</strong>
+          <span class="acts">
+            <button type="button" class="btn btn-text btn-sm" onclick="rebuildPreview()" id="btn-rebuild" title="PDF neu erzeugen" aria-label="PDF neu erzeugen"><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-pdf" onclick="generateAndDownload()"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>PDF herunterladen</button>
+          </span>
+        </div>
+        <div id="pdf-preview-body" class="pdf-loading">PDF wird erzeugt…</div>
       </div>
-      <div id="pdf-preview-body" class="pdf-loading">PDF wird erzeugt…</div>
     </div>
 
     <div id="result-area"></div>
 
-    <label class="checkbox" id="copy-wrap" style="margin-top:8px">
+    <label class="checkbox" id="copy-wrap">
       <input type="checkbox" id="c-copy">
       <span>Eine Kopie an meine eigene E-Mail-Adresse mitsenden</span>
     </label>
-    <div class="actions-grid">
-      <button class="btn btn-primary" id="btn-pdf" onclick="generateAndDownload()">PDF herunterladen</button>
-      <button class="btn btn-success" id="btn-mail" onclick="sendByApi()">📧 Antrag absenden</button>
-    </div>
 
-    <div class="nav-bar">
-      <button class="btn btn-secondary" onclick="prevStep(5)">&larr; Zurück</button>
+    <div class="nav-bar" id="nav-5">
+      <button type="button" class="btn btn-secondary" onclick="prevStep(5)"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>Zurück</button>
+      <button type="button" class="btn btn-primary" id="btn-mail" onclick="sendByApi()"><svg class="ico" aria-hidden="true"><use href="#i-send"/></svg>Antrag absenden</button>
     </div>
   </section>
 
-  <!-- GENERATOR: Einladungs-Link für Interessenten erstellen (nur via ?gen=1) -->
+  <!-- GENERATOR: Einladungs-Link für Interessenten erstellen -->
   <section class="section hidden" id="sec-gen">
     <h2>Einladungs-Link erstellen</h2>
     <p class="helper">Erzeuge einen personalisierten Antragslink für einen Interessenten und verschicke ihn per WhatsApp oder E-Mail.</p>
-    <label>
-      <span class="lbl">Vorname des Interessenten</span>
-      <input type="text" id="g-vor" placeholder="z.B. Max" autocomplete="off">
-    </label>
-    <label>
-      <span class="lbl">Nachname</span>
-      <input type="text" id="g-nach" placeholder="z.B. Mustermann" autocomplete="off">
-    </label>
+    <div class="row2">
+      <label>
+        <span class="lbl">Vorname des Interessenten</span>
+        <input type="text" id="g-vor" placeholder="z.B. Max" autocomplete="off">
+      </label>
+      <label>
+        <span class="lbl">Nachname</span>
+        <input type="text" id="g-nach" placeholder="z.B. Mustermann" autocomplete="off">
+      </label>
+    </div>
     <label>
       <span class="lbl">Dein Name <span class="req">*</span></span>
       <input type="text" id="g-einl" placeholder="z.B. Bert Steven" autocomplete="name">
-      <div class="helper" style="margin-top:4px">Erscheint im Banner als „Eingeladen von …".</div>
+      <span class="helper" style="display:block;margin:6px 0 0;font-weight:500">Erscheint im Banner als „Eingeladen von …“.</span>
     </label>
-    <div class="nav-bar">
-      <button class="btn btn-primary" onclick="generateInvite()">Link erstellen</button>
-    </div>
-    <div id="gen-result" class="hidden" style="margin-top:18px">
+    <div class="hint" id="hint-gen" role="alert"></div>
+    <div id="gen-result" class="hidden" style="margin-top:6px">
       <label>
         <span class="lbl">Personalisierter Link</span>
         <input type="text" id="g-url" readonly class="gen-url">
       </label>
       <div class="actions-grid">
-        <button class="btn btn-secondary" onclick="copyInviteUrl()">📋 Link kopieren</button>
-        <button class="btn btn-success" onclick="shareWhatsApp()">💬 WhatsApp</button>
-        <button class="btn btn-primary" onclick="shareMail()">📧 E-Mail</button>
+        <button type="button" class="btn btn-secondary" onclick="copyInviteUrl()"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg>Kopieren</button>
+        <button type="button" class="btn btn-success" onclick="shareWhatsApp()"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp</button>
+        <button type="button" class="btn btn-primary" onclick="shareMail()"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>E-Mail</button>
       </div>
-      <div class="gen-status" id="g-status"></div>
+      <div class="gen-status" id="g-status" aria-live="polite"></div>
+    </div>
+    <div class="nav-bar">
+      <button type="button" class="btn btn-secondary" onclick="backToStart()"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>Start</button>
+      <button type="button" class="btn btn-primary" onclick="generateInvite()"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg>Link erstellen</button>
     </div>
   </section>
 </main>
@@ -375,45 +680,47 @@ header{position:relative}
   <a href="mailto:info@schuetzenverein-lau-brechte.de">info@schuetzenverein-lau-brechte.de</a>
 </footer>
 
-<!-- INVITE MODAL: Antragslink für Interessenten generieren -->
+<!-- EINLADEN: Antragslink für Interessenten erstellen (am Handy als Blatt von unten) -->
 <div class="modal-bg" id="inviteModal" onclick="if(event.target===this)closeInviteModal()">
-  <div class="modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="invite-titel">
+    <span class="modal-grab" aria-hidden="true"></span>
     <div class="modal-hd">
-      <h3>&#128231; Einladungs-Link erstellen</h3>
-      <button class="modal-close" onclick="closeInviteModal()" aria-label="Schließen">&times;</button>
+      <h3 id="invite-titel" tabindex="-1"><svg class="ico" aria-hidden="true"><use href="#i-userplus"/></svg>Einladungs-Link erstellen</h3>
+      <button type="button" class="modal-close" onclick="closeInviteModal()" aria-label="Schließen"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div class="modal-bd">
       <p class="intro">Erzeuge einen personalisierten Antragslink für einen Interessenten und verschicke ihn per WhatsApp oder E-Mail. Der Empfänger füllt den Antrag direkt am Handy aus und unterschreibt mit dem Finger.</p>
-      <label>
-        <span class="lbl">Vorname des Interessenten</span>
-        <input type="text" id="m-vor" placeholder="z.B. Max" autocomplete="off">
-      </label>
-      <label>
-        <span class="lbl">Nachname</span>
-        <input type="text" id="m-nach" placeholder="z.B. Mustermann" autocomplete="off">
-      </label>
+      <div class="row2">
+        <label>
+          <span class="lbl">Vorname des Interessenten</span>
+          <input type="text" id="m-vor" placeholder="z.B. Max" autocomplete="off">
+        </label>
+        <label>
+          <span class="lbl">Nachname</span>
+          <input type="text" id="m-nach" placeholder="z.B. Mustermann" autocomplete="off">
+        </label>
+      </div>
       <label>
         <span class="lbl">Dein Name <span class="req">*</span></span>
         <input type="text" id="m-einl" placeholder="z.B. Bert Steven" autocomplete="name">
       </label>
-      <div style="margin-top:14px">
-        <button class="btn btn-primary" style="width:100%" onclick="generateInviteModal()">Link erstellen</button>
-      </div>
-      <div id="m-result" class="hidden" style="margin-top:18px;padding-top:14px;border-top:1px solid #ececea">
+      <div class="hint" id="hint-modal" role="alert"></div>
+      <button type="button" class="btn btn-primary" onclick="generateInviteModal()"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg>Link erstellen</button>
+      <div id="m-result" class="modal-result hidden">
         <label>
           <span class="lbl">Personalisierter Link</span>
           <input type="text" id="m-url" readonly class="gen-url">
         </label>
         <div class="actions-grid">
-          <button class="btn btn-secondary" onclick="copyInviteUrlModal()">&#128203; Kopieren</button>
-          <button class="btn btn-success" onclick="shareWhatsAppModal()">&#128172; WhatsApp</button>
-          <button class="btn btn-primary" onclick="shareMailModal()">&#128231; E-Mail</button>
+          <button type="button" class="btn btn-secondary" onclick="copyInviteUrlModal()"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg>Kopieren</button>
+          <button type="button" class="btn btn-success" onclick="shareWhatsAppModal()"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp</button>
+          <button type="button" class="btn btn-primary" onclick="shareMailModal()"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>E-Mail</button>
         </div>
-        <div class="gen-status" id="m-status"></div>
+        <div class="gen-status" id="m-status" aria-live="polite"></div>
       </div>
     </div>
     <div class="modal-ft">
-      <button class="btn btn-secondary" onclick="closeInviteModal()">Schließen</button>
+      <button type="button" class="btn btn-secondary btn-sm" onclick="closeInviteModal()">Schließen</button>
     </div>
   </div>
 </div>
@@ -436,8 +743,56 @@ var STATE = {
 
 var EMPFAENGER = 'info@schuetzenverein-lau-brechte.de';
 
+// --- FOREST CHROME: Hilfen für Symbole, Hinweise, Rückmeldung ---
+var STEP_NAMES = ['Persönliche Daten', 'Datenschutz', 'Foto und Film', 'Unterschrift', 'Vorschau und Versand'];
+
+function ico(name){
+  return '<svg class="ico" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
+}
+
+function bewegungReduziert(){
+  try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  catch(e){ return false; }
+}
+
+// Kurze Vibration, nur wo das Gerät es kann (Android). iPhone-Browser erlauben es nicht.
+function vibriere(muster){
+  try {
+    var aktiv = !navigator.userActivation || navigator.userActivation.hasBeenActive;
+    if (navigator.vibrate && aktiv && !bewegungReduziert()) navigator.vibrate(muster);
+  } catch(e){}
+}
+
+function nachspielen(el, klasse){
+  if (!el) return;
+  el.classList.remove(klasse);
+  void el.offsetWidth;
+  el.classList.add(klasse);
+}
+
+// Hinweis an der Stelle statt Popup (V10). Der Wortlaut kommt unverändert vom Aufrufer.
+function zeigeHinweis(id, text, ziel){
+  var h = document.getElementById(id);
+  if (!h) return;
+  h.innerHTML = ico('alert') + '<span>' + esc(text) + '</span>';
+  nachspielen(ziel || h, 'shake');
+  h.scrollIntoView({block:'center', behavior: bewegungReduziert() ? 'auto' : 'smooth'});
+  vibriere([40, 60, 40]);
+}
+
+function versteckeHinweis(id){
+  var h = document.getElementById(id);
+  if (h) h.innerHTML = '';
+}
+
+function setzeKopfzeile(text){
+  var el = document.getElementById('hdr-step');
+  if (el) el.textContent = text;
+}
+
 // --- Wizard ---
 function showStep(n){
+  var vorher = STATE.step;
   for (var i=1;i<=5;i++){
     var s = document.getElementById('sec-'+i);
     if (s) s.classList.toggle('hidden', i!==n);
@@ -446,47 +801,57 @@ function showStep(n){
     var st = parseInt(el.dataset.step,10);
     el.classList.toggle('done', st < n);
     el.classList.toggle('active', st === n);
+    if (st === n) el.setAttribute('aria-current', 'step');
+    else el.removeAttribute('aria-current');
   });
   STATE.step = n;
-  window.scrollTo({top:0,behavior:'smooth'});
+  setzeKopfzeile('Schritt ' + n + ' von 5 · ' + STEP_NAMES[n-1]);
+  nachspielen(document.getElementById('sec-'+n), n >= vorher ? 'enter-fwd' : 'enter-back');
+  window.scrollTo({top:0, behavior: bewegungReduziert() ? 'auto' : 'smooth'});
 }
 
 function nextStep(from){
   if (from === 1){
-    if (!validateStep1()) return;
+    if (!validateStep1()){ vibriere([40, 60, 40]); return; }
     collectStep1();
   }
   if (from === 2){
     var c = document.getElementById('c-datenschutz');
     if (!c.checked){
-      alert('Die Datenschutz-Einwilligung ist Pflicht, sonst können wir deinen Antrag nicht bearbeiten.');
+      zeigeHinweis('hint-datenschutz', 'Die Datenschutz-Einwilligung ist Pflicht, sonst können wir deinen Antrag nicht bearbeiten.', c.closest('.checkbox'));
       return;
     }
+    versteckeHinweis('hint-datenschutz');
     STATE.consentPrivacy = true;
   }
   if (from === 3){
     if (STATE.photoConsent === null){
-      alert('Bitte „Ja" oder „Nein" auswählen.');
+      zeigeHinweis('hint-photo', 'Bitte „Ja" oder „Nein" auswählen.', document.querySelector('.toggle-photo .opts'));
       return;
     }
+    versteckeHinweis('hint-photo');
     // Show or hide 2nd signature
     document.getElementById('sig-2-wrap').classList.toggle('hidden', STATE.photoConsent !== 'ja');
   }
   if (from === 4){
     STATE.sig1 = getSigDataUrl(1);
     if (!STATE.sig1){
-      alert('Bitte die Unterschrift zur Datenschutz-Einwilligung leisten.');
+      zeigeHinweis('hint-sig', 'Bitte die Unterschrift zur Datenschutz-Einwilligung leisten.', document.getElementById('sig-1'));
       return;
     }
     if (STATE.photoConsent === 'ja'){
       STATE.sig2 = getSigDataUrl(2);
       if (!STATE.sig2){
-        alert('Bitte die Unterschrift zur Foto-Einwilligung leisten — oder unter Schritt 3 „Nein" wählen.');
+        zeigeHinweis('hint-sig', 'Bitte die Unterschrift zur Foto-Einwilligung leisten — oder unter Schritt 3 „Nein" wählen.', document.getElementById('sig-2'));
         return;
       }
     } else {
       STATE.sig2 = null;
     }
+    versteckeHinweis('hint-sig');
+    // Vorstand ist immer vorab unterzeichnet, Aufnahme zum heutigen Tag – wie im PDF (F2)
+    STATE.vorstandConfirmed = true;
+    STATE.aufnahmeDatum = todayDE();
     renderPreview();
   }
   showStep(from + 1);
@@ -535,7 +900,9 @@ function setPhoto(v){
   STATE.photoConsent = v;
   document.querySelectorAll('.toggle-photo .opt').forEach(function(el){
     el.classList.toggle('selected', el.dataset.photo === v);
+    el.setAttribute('aria-pressed', el.dataset.photo === v ? 'true' : 'false');
   });
+  versteckeHinweis('hint-photo');
 }
 
 // --- Canvas-Unterschrift ---
@@ -819,7 +1186,7 @@ function bytesToBlob(bytes){
 
 function showResult(html, isError){
   var area = document.getElementById('result-area');
-  area.innerHTML = '<div class="'+(isError?'error-banner':'success-banner')+'">'+html+'</div>';
+  area.innerHTML = '<div class="'+(isError?'error-banner':'success-banner')+'" role="'+(isError?'alert':'status')+'">'+ico(isError?'alert':'check')+'<span>'+html+'</span></div>';
 }
 
 // --- Live-Vorschau im Browser ---
@@ -838,7 +1205,7 @@ async function rebuildPreview(){
     body.innerHTML = '<iframe src="'+_previewUrl+'#zoom=page-fit&toolbar=0&navpanes=0" title="Beitrittserklärung Vorschau"></iframe>';
   } catch (e){
     console.error(e);
-    body.innerHTML = '<div class="pdf-loading" style="color:#c0392b">Fehler beim Erzeugen: '+esc(e.message)+'</div>';
+    body.innerHTML = '<div class="pdf-loading err">Fehler beim Erzeugen: '+esc(e.message)+'</div>';
   } finally {
     if (btn) btn.disabled = false;
   }
@@ -860,7 +1227,7 @@ async function generateAndDownload(){
     a.click();
     document.body.removeChild(a);
     setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
-    showResult('✓ PDF heruntergeladen: <strong>'+esc(pdfFilename())+'</strong>');
+    showResult('PDF heruntergeladen: <strong>'+esc(pdfFilename())+'</strong>');
   } catch (e){
     console.error(e);
     showResult('Fehler beim Erzeugen: '+esc(e.message), true);
@@ -882,6 +1249,7 @@ function bytesToBase64(bytes){
 }
 
 async function sendByApi(){
+  if (STATE.sent) return; // nach erfolgreichem Versand kein zweites Absenden (V13)
   var btn = document.getElementById('btn-mail');
   var orig = btn.innerHTML;
   btn.disabled = true;
@@ -916,16 +1284,13 @@ async function sendByApi(){
       throw new Error(data.error || ('HTTP ' + res.status));
     }
 
-    var copyHint = copy && STATE.data.mail
-      ? '<br>Eine Kopie geht zusätzlich an <strong>'+esc(STATE.data.mail)+'</strong>.'
-      : '';
-    showResult('✅ <strong>Antrag erfolgreich versendet</strong> an den Vorstand ('+EMPFAENGER+').'+copyHint+'<br>Wir melden uns bei dir.');
+    zeigeErfolg(copy);
   } catch (e){
     console.error(e);
     // Fallback-Hinweis: Download anbieten falls API fehlschlägt
     showResult('Versand fehlgeschlagen: '+esc(e.message)+'<br>Bitte lade das PDF herunter und schicke es manuell an '+EMPFAENGER+'.', true);
   } finally {
-    btn.disabled = false;
+    btn.disabled = !!STATE.sent;
     btn.innerHTML = orig;
   }
 }
@@ -1035,12 +1400,16 @@ function applyInviteParams(){
 // Markiert, ob beim App-Start Pre-Fill aus Query-Params angewendet wurde —
 // nur dann sollen die Felder NICHT erneut geleert werden.
 var HAS_PREFILL = false;
+// Felder nur beim ersten Öffnen leeren, damit der Rückweg zum Start nichts löscht (V12)
+var WIZARD_GESTARTET = false;
 
 function startWizard(){
   document.getElementById('sec-start').classList.add('hidden');
   document.getElementById('sec-gen').classList.add('hidden');
   document.getElementById('progress').classList.remove('hidden');
-  if (!HAS_PREFILL) clearWizardFields(); // gegen verzögertes Browser-Autofill
+  document.body.classList.add('wiz', 'steps');
+  if (!HAS_PREFILL && !WIZARD_GESTARTET) clearWizardFields(); // gegen verzögertes Browser-Autofill
+  WIZARD_GESTARTET = true;
   showStep(1);
 }
 
@@ -1051,7 +1420,12 @@ function startGenerator(){
     var s = document.getElementById('sec-'+i);
     if (s) s.classList.add('hidden');
   }
-  document.getElementById('sec-gen').classList.remove('hidden');
+  var gen = document.getElementById('sec-gen');
+  gen.classList.remove('hidden');
+  document.body.classList.add('wiz');
+  document.body.classList.remove('steps');
+  setzeKopfzeile('Einladung verschicken');
+  nachspielen(gen, 'enter-fwd');
   // Einlader-Name aus localStorage vorbelegen
   try {
     var saved = localStorage.getItem('svlb_inviter');
@@ -1060,27 +1434,66 @@ function startGenerator(){
   } catch(e){}
 }
 
-function generateInvite(){
-  var vor = document.getElementById('g-vor').value.trim();
-  var nach = document.getElementById('g-nach').value.trim();
-  var einl = document.getElementById('g-einl').value.trim();
-  if (!einl){ alert('Bitte deinen Namen als Einlader angeben.'); return; }
-  if (!vor && !nach){ alert('Bitte mindestens Vor- oder Nachname des Interessenten angeben.'); return; }
+// Zurück zum Startschirm aus Schritt 1 oder dem Generator (V12). Eingaben bleiben stehen.
+function backToStart(){
+  for (var i=1;i<=5;i++){
+    var s = document.getElementById('sec-'+i);
+    if (s) s.classList.add('hidden');
+  }
+  document.getElementById('sec-gen').classList.add('hidden');
+  document.getElementById('progress').classList.add('hidden');
+  var start = document.getElementById('sec-start');
+  start.classList.remove('hidden');
+  document.body.classList.remove('wiz', 'steps');
+  setzeKopfzeile('Online-Mitgliedsantrag');
+  nachspielen(start, 'enter-back');
+  window.scrollTo({top:0, behavior: bewegungReduziert() ? 'auto' : 'smooth'});
+}
+
+// --- Einladungs-Link: gemeinsame Bausteine für Generator und Einladen-Fenster ---
+function bauEinladungsLink(vor, nach, einl){
   var url = new URL(window.location.origin + window.location.pathname);
   if (vor) url.searchParams.set('vorname', vor);
   if (nach) url.searchParams.set('nachname', nach);
   url.searchParams.set('einlader', einl);
-  document.getElementById('g-url').value = url.toString();
-  document.getElementById('gen-result').classList.remove('hidden');
-  document.getElementById('g-status').textContent = '';
+  return url.toString();
+}
+
+function gruss(vor){
+  return vor ? ('Hallo ' + vor) : 'Hallo';
+}
+
+function whatsAppText(anrede, url){
+  return anrede + ',\n\nschön, dass du dich für eine Mitgliedschaft beim Schützenverein Lau-Brechte e.V. interessierst! Hier ist dein persönlicher Online-Antrag — direkt am Handy ausfüllen und unterschreiben:\n\n' + url + '\n\nSchützengrüße';
+}
+
+function mailLink(anrede, url){
+  var subject = 'Dein Antragslink — Schützenverein Lau-Brechte e.V.';
+  var body = anrede + ',\n\nschön, dass du dich für eine Mitgliedschaft beim Schützenverein Lau-Brechte e.V. interessierst!\n\nHier ist dein persönlicher Online-Antrag, den du direkt am Handy ausfüllen und unterschreiben kannst:\n\n' + url + '\n\nSchützengrüße';
+  return 'mailto:?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+
+// Prüft die Eingaben, baut den Link und zeigt ihn an. p = 'g' (Generator) oder 'm' (Fenster)
+function erstelleEinladung(p, hinweisId, ergebnisId){
+  var vor = document.getElementById(p+'-vor').value.trim();
+  var nach = document.getElementById(p+'-nach').value.trim();
+  var einl = document.getElementById(p+'-einl').value.trim();
+  if (!einl){ zeigeHinweis(hinweisId, 'Bitte deinen Namen als Einlader angeben.', document.getElementById(p+'-einl')); return; }
+  if (!vor && !nach){ zeigeHinweis(hinweisId, 'Bitte mindestens Vor- oder Nachname des Interessenten angeben.', document.getElementById(p+'-vor')); return; }
+  versteckeHinweis(hinweisId);
+  document.getElementById(p+'-url').value = bauEinladungsLink(vor, nach, einl);
+  var erg = document.getElementById(ergebnisId);
+  erg.classList.remove('hidden');
+  nachspielen(erg, 'enter-fwd');
+  document.getElementById(p+'-status').innerHTML = '';
   try { localStorage.setItem('svlb_inviter', einl); } catch(e){}
 }
 
-function copyInviteUrl(){
-  var input = document.getElementById('g-url');
+function kopiereEinladung(p){
+  var input = document.getElementById(p+'-url');
   var url = input.value;
   if (!url) return;
-  var done = function(){ document.getElementById('g-status').textContent = '✓ Link kopiert'; };
+  var done = function(){ document.getElementById(p+'-status').innerHTML = ico('check') + 'Link kopiert'; vibriere(20); };
   if (navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(url).then(done).catch(function(){
       input.select(); document.execCommand('copy'); done();
@@ -1090,24 +1503,85 @@ function copyInviteUrl(){
   }
 }
 
+function generateInvite(){ erstelleEinladung('g', 'hint-gen', 'gen-result'); }
+
+function copyInviteUrl(){ kopiereEinladung('g'); }
+
 function inviteGreeting(){
-  var vor = document.getElementById('g-vor').value.trim();
-  return vor ? ('Hallo ' + vor) : 'Hallo';
+  return gruss(document.getElementById('g-vor').value.trim());
 }
 
 function shareWhatsApp(){
   var url = document.getElementById('g-url').value;
   if (!url) return;
-  var msg = inviteGreeting() + ',\n\nschön, dass du dich für eine Mitgliedschaft beim Schützenverein Lau-Brechte e.V. interessierst! Hier ist dein persönlicher Online-Antrag — direkt am Handy ausfüllen und unterschreiben:\n\n' + url + '\n\nSchützengrüße';
-  window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+  window.open('https://wa.me/?text=' + encodeURIComponent(whatsAppText(inviteGreeting(), url)), '_blank');
 }
 
 function shareMail(){
   var url = document.getElementById('g-url').value;
   if (!url) return;
-  var subject = 'Dein Antragslink — Schützenverein Lau-Brechte e.V.';
-  var body = inviteGreeting() + ',\n\nschön, dass du dich für eine Mitgliedschaft beim Schützenverein Lau-Brechte e.V. interessierst!\n\nHier ist dein persönlicher Online-Antrag, den du direkt am Handy ausfüllen und unterschreiben kannst:\n\n' + url + '\n\nSchützengrüße';
-  window.location.href = 'mailto:?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  window.location.href = mailLink(inviteGreeting(), url);
+}
+
+// --- Einladen-Fenster über den Knopf oben rechts (F1) ---
+var _einladenVon = null;
+function openInviteModal(){
+  var m = document.getElementById('inviteModal');
+  _einladenVon = document.activeElement;
+  try {
+    var saved = localStorage.getItem('svlb_inviter');
+    var el = document.getElementById('m-einl');
+    if (saved && el && !el.value) el.value = saved;
+  } catch(e){}
+  versteckeHinweis('hint-modal');
+  m.classList.add('open');
+  document.body.classList.add('modal-open');
+  var t = document.getElementById('invite-titel');
+  if (t) t.focus({preventScroll:true});
+}
+
+function closeInviteModal(){
+  document.getElementById('inviteModal').classList.remove('open');
+  document.body.classList.remove('modal-open');
+  if (_einladenVon && _einladenVon.focus) _einladenVon.focus({preventScroll:true});
+  _einladenVon = null;
+}
+
+function generateInviteModal(){ erstelleEinladung('m', 'hint-modal', 'm-result'); }
+
+function copyInviteUrlModal(){ kopiereEinladung('m'); }
+
+function shareWhatsAppModal(){
+  var url = document.getElementById('m-url').value;
+  if (!url) return;
+  window.open('https://wa.me/?text=' + encodeURIComponent(whatsAppText(gruss(document.getElementById('m-vor').value.trim()), url)), '_blank');
+}
+
+function shareMailModal(){
+  var url = document.getElementById('m-url').value;
+  if (!url) return;
+  window.location.href = mailLink(gruss(document.getElementById('m-vor').value.trim()), url);
+}
+
+// --- Erfolgsansicht nach dem Absenden (V13) ---
+function zeigeErfolg(copy){
+  STATE.sent = true;
+  var t = 'Wir haben deine Beitrittserklärung an <strong>' + esc(EMPFAENGER) + '</strong> geschickt.';
+  if (copy && STATE.data.mail) t += ' Eine Kopie ging an <strong>' + esc(STATE.data.mail) + '</strong>.';
+  document.getElementById('sent-text').innerHTML = t;
+  document.getElementById('result-area').innerHTML = '';
+  var btn = document.getElementById('btn-mail');
+  if (btn) btn.disabled = true;
+  document.body.classList.add('sent');
+  var v = document.getElementById('sent-view');
+  v.classList.remove('hidden');
+  v.scrollIntoView({block:'start', behavior: bewegungReduziert() ? 'auto' : 'smooth'});
+  v.focus({preventScroll:true});
+  vibriere(30);
+}
+
+function neuerAntrag(){
+  window.location.href = window.location.pathname;
 }
 
 // --- Init ---
@@ -1122,6 +1596,35 @@ document.addEventListener('DOMContentLoaded', function(){
   ['f-name','f-str','f-plzort','f-gebdat','f-mail'].forEach(function(id){
     var el = document.getElementById(id);
     if (el) el.addEventListener('input', function(){ el.classList.remove('error'); });
+  });
+
+  // Hinweise verschwinden, sobald das Fehlende erledigt ist (V10)
+  var cds = document.getElementById('c-datenschutz');
+  if (cds) cds.addEventListener('change', function(){ if (cds.checked) versteckeHinweis('hint-datenschutz'); });
+  ['sig-1','sig-2'].forEach(function(id){
+    var c = document.getElementById(id);
+    if (!c) return;
+    ['mousedown','touchstart'].forEach(function(t){
+      c.addEventListener(t, function(){ versteckeHinweis('hint-sig'); }, {passive:true});
+    });
+  });
+  ['g','m'].forEach(function(p){
+    ['vor','nach','einl'].forEach(function(f){
+      var el = document.getElementById(p+'-'+f);
+      if (el) el.addEventListener('input', function(){ versteckeHinweis(p === 'g' ? 'hint-gen' : 'hint-modal'); });
+    });
+  });
+
+  // Handy-Tastatur offen: Leiste unten nicht anheften (V11)
+  var TIPPFELD = 'input[type=text],input[type=email],input[type=tel],input[type=date]';
+  document.addEventListener('focusin', function(e){
+    if (e.target && e.target.matches && e.target.matches(TIPPFELD)) document.body.classList.add('typing');
+  });
+  document.addEventListener('focusout', function(){ document.body.classList.remove('typing'); });
+
+  // Einladen-Fenster mit Escape schließen
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && document.getElementById('inviteModal').classList.contains('open')) closeInviteModal();
   });
 
   // Service Worker
