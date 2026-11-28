@@ -10,7 +10,7 @@ Mobile-first Web-App für den **Schützenverein Lau-Brechte e.V., Ochtrup** zur 
 - PDF-Generierung clientseitig (pdf-lib, vendored, kein CDN)
 - Pixelnah zur Vereins-Vorlage (Logo, Layout, Datenschutztext)
 - Versand über die Vercel-Funktion `api/send.js` (Resend) an `info@schuetzenverein-lau-brechte.de`,
-  mit PDF und JSON-Datei für „Antrag importieren“ in der Mitgliederverwaltung; Kopie an den Antragsteller auf Wunsch
+  mit PDF und JSON-Datei für „Antrag importieren“ in der Mitgliederverwaltung; Bestätigung (ohne PDF) an den Antragsteller auf Wunsch
 - Pflichtfelder: Name, Straße, PLZ/Ort, Geburtsdatum, Telefon (mindestens 6 Ziffern); E-Mail freiwillig
 - PDF-Vorschau als Bild der ganzen Seite, Antippen öffnet ein Vollbild mit Zoom
 - Versand fehlgeschlagen oder ohne Internet: Hinweis mit Vereinsadresse zum Kopieren und „PDF teilen“
@@ -35,6 +35,15 @@ PDF-Rahmen). Systemschrift, Linien-Symbole als SVG-Block, keine Emoji.
 - Das Unterschriftsfeld bleibt in beiden Modi weißes Papier (Puffer 600 × 180, Strich `#1a1a1a`)
 
 Unverändert geblieben: PDF-Code und Anker, `api/send.js`, `padd.js`, Rechtstexte, Element-IDs, Adress-Parameter, JSON-Format.
+
+## Schutz der Versandfunktion (seit 29.11.2026)
+
+- Nur Anfragen von `https://sv-laubrechte-antrag.vercel.app` und den eigenen Vercel-Vorschauen
+  (`…-cursondaxs-projects.vercel.app`). **Kommt eine eigene Domain dazu, in `ERLAUBTE_HERKUNFT` eintragen.**
+- Server prüft: echtes PDF bis 300 KB, Feldlängen und Formate; Steuerzeichen werden entfernt.
+- Unsichtbares Kontrollfeld (`f-hp`) und Mindestzeit 15 s gegen Bots.
+- Keine Personendaten im Vercel-Protokoll.
+- Die Bestätigung an den Antragsteller hat keinen PDF-Anhang mehr.
 
 ## Stack
 
