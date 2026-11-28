@@ -4,19 +4,39 @@ Mobile-first Web-App für den **Schützenverein Lau-Brechte e.V., Ochtrup** zur 
 
 ## Features
 
+- Startschirm: Antrag ausfüllen oder Einladungs-Link verschicken
 - 5-Schritt-Wizard (Daten → Datenschutz → Foto/Film → Unterschrift → Versand)
-- Unterschrift per Finger oder Stylus (Touch + Maus, retina-fähig)
+- Unterschrift per Finger oder Stylus (Touch + Maus, retina-fähig), Vorstand fest vorab unterzeichnet
 - PDF-Generierung clientseitig (pdf-lib, vendored, kein CDN)
 - Pixelnah zur Vereins-Vorlage (Logo, Layout, Datenschutztext)
-- Download + E-Mail-Versand an `info@schuetzenverein-lau-brechte.de`
+- Versand über die Vercel-Funktion `api/send.js` (Resend) an `info@schuetzenverein-lau-brechte.de`,
+  mit PDF und JSON-Datei für „Antrag importieren“ in der Mitgliederverwaltung; Kopie an den Antragsteller auf Wunsch
+- PDF-Download als Rückfallweg
+- Einladungs-Links mit Vorbelegung (`?vorname=…&nachname=…&einlader=…`), Generator (`?gen=1`) und Knopf „Einladen“
 - PWA — installierbar, offline-fähig
-- Dark-Mode-Unterstützung
+- Hell und dunkel nach Systemeinstellung
 - Keine externen Tracker, keine Bankverbindungs-Erhebung
+
+## Design FOREST CHROME (seit 28.11.2026)
+
+Gleiches Designsystem wie die Mitgliederverwaltung: Variablen `--fc-tanne`, `--fill`, `--accent` usw. im Stilteil,
+Glas-Ebenen für Karten, Kopfzeile, Leiste und Blatt, Chrom nur auf Kanten (Hauptknopf, Medaille, aktiver Schritt,
+PDF-Rahmen). Systemschrift, Linien-Symbole als SVG-Block, keine Emoji.
+
+- Startschirm mit großem Original-Logo (`logo-orig.png`, im Dunkeln `logo-white.png`), in den Schritten kompakte Kopfzeile
+  mit Adler-Medaille (`logo-vogel-pdf.png`) und „Schritt n von 5 · Name“
+- Hinweise erscheinen am Feld statt als Popup, Zurück/Weiter bleiben am Handy unten stehen
+- Nach dem Absenden eine Erfolgsansicht, ein zweites Absenden ist gesperrt
+- Ab 1024 px: Schrittliste links, Inhalt Mitte, in Schritt 5 das PDF rechts
+- Das Unterschriftsfeld bleibt in beiden Modi weißes Papier (Puffer 600 × 180, Strich `#1a1a1a`)
+
+Unverändert geblieben: PDF-Code und Anker, `api/send.js`, `padd.js`, Rechtstexte, Element-IDs, Adress-Parameter, JSON-Format.
 
 ## Stack
 
 - Single-File-HTML + `vendor/`
 - pdf-lib 1.17.1 (lokal)
+- Vercel-Funktion `api/send.js` mit Resend (`RESEND_API_KEY` in Vercel)
 - Service Worker (network-first HTML, cache-first Assets)
 - Deploy: Vercel (Auto-Deploy bei Push auf `main`)
 
@@ -26,6 +46,8 @@ Mobile-first Web-App für den **Schützenverein Lau-Brechte e.V., Ochtrup** zur 
 python -m http.server 8765
 # http://localhost:8765
 ```
+
+Lokal gibt es kein `/api/send`: „Antrag absenden“ schlägt dort mit HTTP 501 fehl, es geht keine Mail raus.
 
 ## PDF-Koordinaten
 
