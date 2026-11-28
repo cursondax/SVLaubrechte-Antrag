@@ -14,6 +14,8 @@ const PRECACHE = [
   './logo-vogel-pdf.png',
   './vorstand-signatur.png',
   './vendor/pdf-lib/pdf-lib.min.js',
+  './vendor/pdfjs/pdf.min.js',
+  './vendor/pdfjs/pdf.worker.min.js',
   './vendor/template.pdf'
 ];
 

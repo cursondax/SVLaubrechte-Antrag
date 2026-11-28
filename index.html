@@ -283,6 +283,34 @@ input.error + .err-msg{display:flex}
 .pdf-preview iframe{display:block;width:100%;height:520px;border:0;background:#888}
 .pdf-loading{padding:28px;text-align:center;color:var(--ink2);font-size:.9rem}
 .pdf-loading.err{color:var(--err)}
+/* Ganze Seite als Bild, Tippen öffnet das Vollbild */
+.pdf-seite{display:block;width:100%;padding:0;margin:0;border:0;border-radius:0;background:#fff;cursor:zoom-in}
+.pdf-seite img{display:block;width:100%;height:auto}
+.pdf-tipp{display:flex;align-items:center;justify-content:center;gap:.35rem;margin:0;padding:8px;font-size:.8125rem;color:var(--ink2);background:var(--surface2);border-top:1px solid var(--line)}
+.pdf-tipp .ico{width:17px;height:17px;color:var(--accent)}
+.pdf-vollbild{position:fixed;inset:0;z-index:9500;display:none;flex-direction:column;background:var(--bg)}
+.pdf-vollbild.open{display:flex;animation:fcFade .2s var(--ease-std)}
+.pv-bar{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:calc(env(safe-area-inset-top,0px) + 10px) max(12px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));
+  background:var(--g3);border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5)}
+.pv-bar strong{font:700 1rem var(--f-disp);color:var(--ink);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv-acts{display:flex;align-items:center;gap:6px}
+.pv-acts .btn-sm{min-width:44px;min-height:44px;padding:0}
+.pv-zoom{min-width:3.4em;text-align:center;font:650 .875rem var(--f-text);font-variant-numeric:tabular-nums;color:var(--ink2)}
+.pv-flaeche{position:relative;flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;background:#56605A;padding:12px;
+  padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));touch-action:pan-x pan-y pinch-zoom}
+.pv-flaeche img{display:block;max-width:none;height:auto;margin:0 auto;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.45);cursor:zoom-in}
+.pdf-vollbild.zoomed .pv-flaeche img{cursor:zoom-out}
+/* Hilfe, wenn der Versand nicht klappt */
+.versand-hilfe{display:flex;flex-direction:column;gap:10px;margin:12px 0;padding:14px;border-radius:16px;background:var(--surface);border:1px solid var(--line2);box-shadow:var(--sh1)}
+.versand-hilfe b{font:700 1rem var(--f-disp);color:var(--title)}
+.versand-hilfe p{margin:0;font-size:.9rem;color:var(--ink2)}
+.vh-adresse{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 8px 8px 12px;border-radius:12px;background:var(--surface2);border:1px solid var(--line)}
+.vh-adresse span{flex:1 1 13rem;min-width:0;font:650 .95rem var(--f-text);color:var(--ink);overflow-wrap:anywhere}
+.vh-adresse .btn-sm{margin-left:auto}
+.versand-hilfe .btn-primary{width:100%}
+.versand-hilfe .gen-status{margin-top:0}
+body.sent #versand-hilfe{display:none}
 /* Erfolgsansicht nach dem Absenden (V13) */
 .sent-view{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:4px 0 6px}
 .okmark{width:64px;height:64px;border-radius:50%;padding:2px;background:var(--rim);box-shadow:0 10px 24px -12px rgba(23,77,53,.7)}
@@ -414,6 +442,9 @@ footer a:hover{text-decoration:underline}
   <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 13l2.5-8h11L20 13v6H4zM4 13h4.5l1.5 2.5h4l1.5-2.5H20"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4M7 10H5v11h14V10h-2"/></symbol>
 </svg>
 
 <header class="hdr" id="hdr">
@@ -489,8 +520,9 @@ footer a:hover{text-decoration:underline}
       <div class="err-msg">Bitte Geburtsdatum angeben</div>
     </label>
     <label>
-      <span class="lbl">Telefon</span>
-      <input type="tel" id="f-tel" autocomplete="off" inputmode="tel">
+      <span class="lbl">Telefon <span class="req">*</span></span>
+      <input type="tel" id="f-tel" autocomplete="off" inputmode="tel" required>
+      <div class="err-msg">Bitte gültige Telefonnummer angeben (mindestens 6 Ziffern)</div>
     </label>
     <label>
       <span class="lbl">E-Mail</span>
@@ -625,6 +657,17 @@ footer a:hover{text-decoration:underline}
 
     <div id="result-area"></div>
 
+    <div class="versand-hilfe hidden" id="versand-hilfe" role="region" aria-label="Antrag selbst schicken">
+      <b>So kommt dein Antrag trotzdem an</b>
+      <p>Schicke das PDF selbst per E-Mail an den Verein:</p>
+      <div class="vh-adresse">
+        <span id="vh-mail">info@schuetzenverein-lau-brechte.de</span>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="kopiereVereinsadresse()"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg>Kopieren</button>
+      </div>
+      <button type="button" class="btn btn-primary" id="vh-teilen" onclick="teilePdf()"><svg class="ico" aria-hidden="true"><use href="#i-share"/></svg><span>PDF teilen</span></button>
+      <div class="gen-status" id="vh-status" aria-live="polite"></div>
+    </div>
+
     <label class="checkbox" id="copy-wrap">
       <input type="checkbox" id="c-copy">
       <span>Eine Kopie an meine eigene E-Mail-Adresse mitsenden</span>
@@ -722,6 +765,22 @@ footer a:hover{text-decoration:underline}
     <div class="modal-ft">
       <button type="button" class="btn btn-secondary btn-sm" onclick="closeInviteModal()">Schließen</button>
     </div>
+  </div>
+</div>
+
+<!-- PDF-VORSCHAU IM VOLLBILD: Tippen zoomt, Knöpfe für Plus und Minus -->
+<div class="pdf-vollbild" id="pdfVollbild" role="dialog" aria-modal="true" aria-labelledby="pv-titel">
+  <div class="pv-bar">
+    <strong id="pv-titel">Beitrittserklärung</strong>
+    <span class="pv-acts">
+      <button type="button" class="btn btn-secondary btn-sm" onclick="zoomPdf(-1)" aria-label="Verkleinern"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></button>
+      <span class="pv-zoom" id="pv-zoom" aria-live="polite">100 %</span>
+      <button type="button" class="btn btn-secondary btn-sm" onclick="zoomPdf(1)" aria-label="Vergrößern"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button>
+      <button type="button" class="modal-close" id="pv-schliessen" onclick="schliessePdfVollbild()" aria-label="Vollbild schließen"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </span>
+  </div>
+  <div class="pv-flaeche" id="pv-flaeche">
+    <img id="pv-bild" alt="Beitrittserklärung, Seite 1" onclick="tippePdf(event)">
   </div>
 </div>
 
@@ -861,6 +920,8 @@ function nextStep(from){
     // Kopie-Checkbox nur wenn E-Mail vorhanden
     var copyWrap = document.getElementById('copy-wrap');
     if (copyWrap) copyWrap.style.display = STATE.data.mail ? '' : 'none';
+    // Ohne Internet gleich Bescheid geben und den Weg ohne Versand zeigen
+    pruefeVerbindung();
   }
 }
 
@@ -869,12 +930,15 @@ function prevStep(from){ showStep(from - 1); }
 // --- Validation Schritt 1 ---
 function validateStep1(){
   var ok = true;
-  var fields = ['f-name','f-str','f-plzort','f-gebdat'];
+  var fields = ['f-name','f-str','f-plzort','f-gebdat','f-tel'];
   fields.forEach(function(id){
     var el = document.getElementById(id);
     if (!el.value.trim()){ el.classList.add('error'); ok = false; }
     else el.classList.remove('error');
   });
+  // Telefon: Pflicht und mindestens 6 Ziffern (Leerzeichen, +, /, -, Klammern erlaubt)
+  var tel = document.getElementById('f-tel');
+  if ((tel.value.match(/\d/g) || []).length < 6){ tel.classList.add('error'); ok = false; }
   var mail = document.getElementById('f-mail');
   if (mail.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.value)){
     mail.classList.add('error'); ok = false;
@@ -1194,6 +1258,7 @@ var _previewUrl = null;
 async function rebuildPreview(){
   var body = document.getElementById('pdf-preview-body');
   if (!body) return;
+  body.classList.add('pdf-loading');
   body.innerHTML = '<div class="pdf-loading">PDF wird erzeugt…</div>';
   var btn = document.getElementById('btn-rebuild');
   if (btn) btn.disabled = true;
@@ -1202,7 +1267,18 @@ async function rebuildPreview(){
     if (_previewUrl){ URL.revokeObjectURL(_previewUrl); _previewUrl = null; }
     var blob = bytesToBlob(bytes);
     _previewUrl = URL.createObjectURL(blob);
-    body.innerHTML = '<iframe src="'+_previewUrl+'#zoom=page-fit&toolbar=0&navpanes=0" title="Beitrittserklärung Vorschau"></iframe>';
+    try {
+      // Ganze Seite als Bild (pdf.js), Tippen öffnet das Vollbild mit Zoom
+      var bild = await zeichnePdfBild(bytes);
+      body.classList.remove('pdf-loading');
+      body.innerHTML = '<button type="button" class="pdf-seite" onclick="oeffnePdfVollbild()" aria-label="PDF im Vollbild öffnen und vergrößern">'
+        + '<img src="'+bild+'" alt="Vorschau der Beitrittserklärung, Seite 1"></button>'
+        + '<p class="pdf-tipp">'+ico('zoom')+'Zum Vergrößern antippen</p>';
+    } catch (e2){
+      // Rückfall: PDF wie bisher direkt im Rahmen zeigen
+      console.warn('Bildvorschau nicht möglich, zeige das PDF direkt', e2);
+      body.innerHTML = '<iframe src="'+_previewUrl+'#zoom=page-fit&toolbar=0&navpanes=0" title="Beitrittserklärung Vorschau"></iframe>';
+    }
   } catch (e){
     console.error(e);
     body.innerHTML = '<div class="pdf-loading err">Fehler beim Erzeugen: '+esc(e.message)+'</div>';
@@ -1250,6 +1326,7 @@ function bytesToBase64(bytes){
 
 async function sendByApi(){
   if (STATE.sent) return; // nach erfolgreichem Versand kein zweites Absenden (V13)
+  if (navigator.onLine === false){ zeigeOffline(); return; }
   var btn = document.getElementById('btn-mail');
   var orig = btn.innerHTML;
   btn.disabled = true;
@@ -1289,6 +1366,7 @@ async function sendByApi(){
     console.error(e);
     // Fallback-Hinweis: Download anbieten falls API fehlschlägt
     showResult('Versand fehlgeschlagen: '+esc(e.message)+'<br>Bitte lade das PDF herunter und schicke es manuell an '+EMPFAENGER+'.', true);
+    zeigeVersandHilfe();
   } finally {
     btn.disabled = !!STATE.sent;
     btn.innerHTML = orig;
@@ -1570,6 +1648,7 @@ function zeigeErfolg(copy){
   if (copy && STATE.data.mail) t += ' Eine Kopie ging an <strong>' + esc(STATE.data.mail) + '</strong>.';
   document.getElementById('sent-text').innerHTML = t;
   document.getElementById('result-area').innerHTML = '';
+  document.getElementById('versand-hilfe').classList.add('hidden');
   var btn = document.getElementById('btn-mail');
   if (btn) btn.disabled = true;
   document.body.classList.add('sent');
@@ -1584,6 +1663,172 @@ function neuerAntrag(){
   window.location.href = window.location.pathname;
 }
 
+// --- PDF als Bild zeigen (pdf.js, wird erst in Schritt 5 geladen) ---
+// pdf.js zeichnet nur das fertige PDF. Erzeugt wird es weiterhin von buildPDF() mit pdf-lib.
+var _pdfjsLaden = null;
+function ladePdfJs(){
+  if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+  if (_pdfjsLaden) return _pdfjsLaden;
+  _pdfjsLaden = new Promise(function(fertig, fehler){
+    var s = document.createElement('script');
+    s.src = 'vendor/pdfjs/pdf.min.js';
+    s.onload = function(){
+      var lib = window.pdfjsLib;
+      if (!lib){ fehler(new Error('pdf.js fehlt')); return; }
+      lib.GlobalWorkerOptions.workerSrc = 'vendor/pdfjs/pdf.worker.min.js';
+      fertig(lib);
+    };
+    s.onerror = function(){ _pdfjsLaden = null; fehler(new Error('pdf.js konnte nicht geladen werden')); };
+    document.head.appendChild(s);
+  });
+  return _pdfjsLaden;
+}
+
+var _pdfBildUrl = null;
+async function zeichnePdfBild(bytes){
+  var lib = await ladePdfJs();
+  // Kopie übergeben: pdf.js gibt die Daten an seinen Worker ab, STATE.pdfBytes bleibt so erhalten
+  var doc = await lib.getDocument({ data: new Uint8Array(bytes), verbosity: 0 }).promise;
+  try {
+    var seite = await doc.getPage(1);
+    var breite = seite.getViewport({ scale: 1 }).width;
+    var vp = seite.getViewport({ scale: 1800 / breite });
+    var c = document.createElement('canvas');
+    c.width = Math.round(vp.width);
+    c.height = Math.round(vp.height);
+    var ctx = c.getContext('2d');
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, c.width, c.height);
+    await seite.render({ canvasContext: ctx, viewport: vp }).promise;
+    var bild = await new Promise(function(r){ c.toBlob(r, 'image/jpeg', 0.9); });
+    if (!bild) throw new Error('Bild konnte nicht erzeugt werden');
+    if (_pdfBildUrl) URL.revokeObjectURL(_pdfBildUrl);
+    _pdfBildUrl = URL.createObjectURL(bild);
+    return _pdfBildUrl;
+  } finally {
+    doc.destroy();
+  }
+}
+
+// --- Vollbild mit Zoom: Tippen zoomt an der Stelle hinein, nochmal Tippen wieder heraus ---
+var ZOOMSTUFEN = [1, 1.5, 2, 3];
+var _pvZoom = 1, _pvVon = null;
+
+function oeffnePdfVollbild(){
+  if (!_pdfBildUrl) return;
+  _pvVon = document.activeElement;
+  var v = document.getElementById('pdfVollbild');
+  var img = document.getElementById('pv-bild');
+  img.src = _pdfBildUrl;
+  v.classList.add('open');
+  document.body.classList.add('modal-open');
+  setzePdfZoom(1);
+  document.getElementById('pv-schliessen').focus({preventScroll:true});
+}
+
+function schliessePdfVollbild(){
+  document.getElementById('pdfVollbild').classList.remove('open');
+  document.body.classList.remove('modal-open');
+  if (_pvVon && _pvVon.focus) _pvVon.focus({preventScroll:true});
+  _pvVon = null;
+}
+
+function setzePdfZoom(z, ev){
+  var f = document.getElementById('pv-flaeche');
+  var img = document.getElementById('pv-bild');
+  var fr = f.getBoundingClientRect(), ir = img.getBoundingClientRect();
+  var px = ev ? ev.clientX : fr.left + fr.width / 2;
+  var py = ev ? ev.clientY : fr.top + fr.height / 2;
+  var fx = ir.width ? Math.min(1, Math.max(0, (px - ir.left) / ir.width)) : 0.5;
+  var fy = ir.height ? Math.min(1, Math.max(0, (py - ir.top) / ir.height)) : 0;
+  var basis = Math.min(f.clientWidth - 24, 820);
+  _pvZoom = z;
+  img.style.width = Math.round(basis * z) + 'px';
+  f.scrollLeft = img.offsetLeft + fx * img.offsetWidth - (px - fr.left);
+  f.scrollTop = ev ? img.offsetTop + fy * img.offsetHeight - (py - fr.top) : 0;
+  document.getElementById('pv-zoom').textContent = Math.round(z * 100) + ' %';
+  document.getElementById('pdfVollbild').classList.toggle('zoomed', z > 1);
+}
+
+function zoomPdf(richtung){
+  var i = ZOOMSTUFEN.indexOf(_pvZoom);
+  if (i < 0) i = 0;
+  i = Math.min(ZOOMSTUFEN.length - 1, Math.max(0, i + richtung));
+  setzePdfZoom(ZOOMSTUFEN[i]);
+}
+
+function tippePdf(ev){
+  setzePdfZoom(_pvZoom > 1 ? 1 : 2, ev);
+}
+
+// --- Wenn der Versand nicht klappt: Adresse kopieren und PDF selbst teilen ---
+var _offlineHinweis = false;
+
+function zeigeVersandHilfe(){
+  if (STATE.sent) return;
+  var hilfe = document.getElementById('versand-hilfe');
+  var teilen = document.getElementById('vh-teilen');
+  var kannTeilen = false;
+  try {
+    kannTeilen = !!(navigator.canShare && navigator.canShare({ files: [new File([new Uint8Array(1)], 'test.pdf', { type: 'application/pdf' })] }));
+  } catch(e){}
+  teilen.innerHTML = ico(kannTeilen ? 'share' : 'download') + '<span>' + (kannTeilen ? 'PDF teilen' : 'PDF herunterladen') + '</span>';
+  document.getElementById('vh-status').innerHTML = '';
+  hilfe.classList.remove('hidden');
+  nachspielen(hilfe, 'enter-fwd');
+  hilfe.scrollIntoView({block:'center', behavior: bewegungReduziert() ? 'auto' : 'smooth'});
+}
+
+function zeigeOffline(){
+  if (STATE.sent) return;
+  _offlineHinweis = true;
+  showResult('Keine Internetverbindung — der Antrag kann gerade nicht gesendet werden.', true);
+  zeigeVersandHilfe();
+}
+
+function pruefeVerbindung(){
+  if (STATE.step !== 5 || STATE.sent) return;
+  if (navigator.onLine === false){ zeigeOffline(); return; }
+  if (_offlineHinweis){
+    _offlineHinweis = false;
+    document.getElementById('result-area').innerHTML = '';
+    document.getElementById('versand-hilfe').classList.add('hidden');
+  }
+}
+
+function kopiereVereinsadresse(){
+  var done = function(){ document.getElementById('vh-status').innerHTML = ico('check') + 'Adresse kopiert'; vibriere(20); };
+  var markiere = function(){
+    try {
+      var r = document.createRange();
+      r.selectNodeContents(document.getElementById('vh-mail'));
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      if (document.execCommand('copy')) done();
+      else document.getElementById('vh-status').textContent = 'Adresse ist markiert, bitte kopieren';
+    } catch(e){}
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(EMPFAENGER).then(done).catch(markiere);
+  } else markiere();
+}
+
+async function teilePdf(){
+  var bytes = STATE.pdfBytes;
+  var datei = null;
+  try { if (bytes) datei = new File([bytes], pdfFilename(), { type: 'application/pdf' }); } catch(e){}
+  if (datei && navigator.canShare && navigator.canShare({ files: [datei] })){
+    try {
+      await navigator.share({ files: [datei], title: 'Beitrittserklärung', text: 'Beitrittserklärung für den Schützenverein Lau-Brechte e.V. – bitte an ' + EMPFAENGER + ' senden.' });
+      document.getElementById('vh-status').innerHTML = ico('check') + 'PDF geteilt';
+    } catch(e){
+      if (e && e.name === 'AbortError') return;
+      generateAndDownload();
+    }
+  } else {
+    generateAndDownload();
+  }
+}
+
 // --- Init ---
 document.addEventListener('DOMContentLoaded', function(){
   initSigCanvas(document.getElementById('sig-1'));
@@ -1593,7 +1838,7 @@ document.addEventListener('DOMContentLoaded', function(){
   applyInviteParams();
 
   // Live-Reset von .error beim Tippen
-  ['f-name','f-str','f-plzort','f-gebdat','f-mail'].forEach(function(id){
+  ['f-name','f-str','f-plzort','f-gebdat','f-tel','f-mail'].forEach(function(id){
     var el = document.getElementById(id);
     if (el) el.addEventListener('input', function(){ el.classList.remove('error'); });
   });
@@ -1622,10 +1867,16 @@ document.addEventListener('DOMContentLoaded', function(){
   });
   document.addEventListener('focusout', function(){ document.body.classList.remove('typing'); });
 
-  // Einladen-Fenster mit Escape schließen
+  // Vollbild und Einladen-Fenster mit Escape schließen
   document.addEventListener('keydown', function(e){
-    if (e.key === 'Escape' && document.getElementById('inviteModal').classList.contains('open')) closeInviteModal();
+    if (e.key !== 'Escape') return;
+    if (document.getElementById('pdfVollbild').classList.contains('open')) schliessePdfVollbild();
+    else if (document.getElementById('inviteModal').classList.contains('open')) closeInviteModal();
   });
+
+  // Internet weg oder wieder da, während Schritt 5 offen ist
+  window.addEventListener('offline', pruefeVerbindung);
+  window.addEventListener('online', pruefeVerbindung);
 
   // Service Worker
   if ('serviceWorker' in navigator){
