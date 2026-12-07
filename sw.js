@@ -1,7 +1,7 @@
 // SV Lau-Brechte – Beitrittserklärung Service Worker
 // CACHE_VERSION bei jedem Release erhöhen, damit Clients neu laden.
 // Die Nummer steht auch sichtbar in der Fußzeile (index.html, id="app-version") und muss gleich sein.
-const CACHE_VERSION = 'svlb-antrag-v19';
+const CACHE_VERSION = 'svlb-antrag-v20';
 const PRECACHE = [
   './',
   './index.html',
